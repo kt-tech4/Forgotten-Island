@@ -530,11 +530,11 @@ function setup(){
  $('pause-btn').onclick=()=>{if(mode==='playing'){mode='paused';$('pause-panel').classList.remove('hidden')}};
  $('resume-btn').onclick=()=>{$('pause-panel').classList.add('hidden');mode='playing'};
  $('save-exit-btn').onclick=()=>{state.position={x:player.position.x,z:player.position.z};state.posChapter=state.chapter;save();mode='menu';$('pause-panel').classList.add('hidden');showScreen('menu-screen');playMenuAudio()};
- $('restart-btn').onclick=()=>{localStorage.removeItem(SAVE_KEY);location.reload()};
+ $('restart-btn').onclick=()=>{try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.replace(location.origin+location.pathname)};
  $('share-btn').onclick=shareResult;$('download-btn').onclick=downloadResult;$('save-close').onclick=()=>$('save-modal').classList.add('hidden');$('save-modal').addEventListener('click',e=>{if(e.target===$('save-modal'))$('save-modal').classList.add('hidden')});
  $('credit-btn').onclick=()=>{showScreen('credit-screen');playMenuAudio()};
  $('credit-back').onclick=()=>{showScreen('result-screen');playMenuAudio()};
- $('play-again').onclick=()=>{localStorage.removeItem(SAVE_KEY);location.reload()};
+ $('play-again').onclick=()=>{try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.replace(location.origin+location.pathname)};   /* go to the clean start page (drops ?ending= from shared links) */
  $('journal-btn').onclick=()=>{let panel=$('journal-panel');panel.classList.toggle('hidden');renderJournal()};
  $('journal-close').onclick=$('journal-close2').onclick=()=>$('journal-panel').classList.add('hidden');
  const fsb=$('fs-btn');if(fsb){if(fsSupported()){fsb.onclick=toggleFullscreen}else fsb.classList.add('hidden')}
