@@ -1642,24 +1642,98 @@
       font-weight: 700;
     }
 
-    /* Team Strip */
+    /* Team Strip & Roles */
     .team-strip {
       margin-top: 44px;
-      padding: 32px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      padding: clamp(28px, 4vw, 40px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .team-header-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
     }
 
     .team-names {
       font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
       font-weight: 700;
+    }
+
+    .team-role-line {
+      margin-top: 6px;
+      font-size: 1.02rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .team-joint-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .team-joint-box h4,
+    .team-member-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .team-roles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .team-roles-grid {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+
+    .team-member-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      height: 100%;
+    }
+
+    .team-role-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.68;
+      margin-top: 12px;
+    }
+
+    .team-role-list li::before {
+      content: '• ';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .team-role-list strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     /* Editorial Footer with Real Credit Backdrop */
@@ -2523,14 +2597,51 @@
         </div>
 
         <div class="team-strip reveal">
-          <div>
-            <div class="section-eyebrow" style="margin-bottom: 4px;">CREATED BY · 2 TEAM MEMBERS</div>
-            <div class="team-names">Kittiya Asaisart · Thanathon Prayoonpranich</div>
+          <div class="team-header-row">
+            <div>
+              <div class="section-eyebrow" style="margin-bottom: 4px;">CREATED BY · 2 TEAM MEMBERS</div>
+              <div class="team-names" data-i18n="teamHeaderNames">กฤตติยา อาศัยศาสน์ · ธนธรณ์ ประยูรพาณิชย์</div>
+              <div class="team-role-line" data-i18n="teamSharedRole">บทบาท: Game Designer, AI Workflow Architect &amp; Developer</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn-pill accent" onclick="openGameBuild()" data-cursor="PLAY">
+                ▶ Launch Playable Build
+              </button>
+            </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button type="button" class="btn-pill accent" onclick="openGameBuild()" data-cursor="PLAY">
-              ▶ Launch Playable Build
-            </button>
+
+          <!-- Joint Contributions -->
+          <div class="team-joint-box">
+            <h4 data-i18n="teamJointHeading">ความรับผิดชอบร่วมกัน</h4>
+            <ul class="team-role-list">
+              <li><strong data-i18n="teamJ1Title">วางโครงสร้างและระบบเกม (Game Design &amp; System Flow):</strong> <span data-i18n="teamJ1Desc">คิดคอนเซปต์ ออกแบบระบบการเล่น (Game Mechanics) กำหนดลำดับการทำงานของเกม (Flow) และขัดเกลาเนื้อเรื่องทั้งหมดด้วยตัวเอง</span></li>
+              <li><strong data-i18n="teamJ2Title">ทดสอบความเป็นไปได้ของระบบ (Concept &amp; Feasibility Validation):</strong> <span data-i18n="teamJ2Desc">ทดลองขึ้นโครงสร้างแนวคิดร่วมกับ ChatGPT และ Google AI Mode เพื่อตรวจสอบความถูกต้องและความเป็นไปได้ก่อนเริ่มพัฒนาจริง</span></li>
+              <li><strong data-i18n="teamJ3Title">การบริหารทรัพยากร AI ฟรี (Zero-Budget AI Resource Management):</strong> <span data-i18n="teamJ3Desc">วางกระบวนการพัฒนาด้วย AI ฟรีทั้งหมด 100% ปรับจูน Prompt และแก้ไขโค้ดด้วยตัวเองเพื่อใช้ Free Token และ Credit ให้คุ้มค่าที่สุดโดยไม่มีการ Subscribe</span></li>
+              <li><strong data-i18n="teamJ4Title">ทดสอบระบบและคุณภาพเกม (Playtesting &amp; Quality Assurance):</strong> <span data-i18n="teamJ4Desc">ทดสอบการเล่น ระบบการทำงาน (System Flow) และตรวจสอบหาจุดบกพร่อง (Bugs) ของเกมในทุกเวอร์ชันด้วยตัวเองก่อนปล่อยอัปเดต</span></li>
+              <li><strong data-i18n="teamJ5Title">เก็บข้อมูลและฟีดแบคจากผู้เล่นจริง (User Testing &amp; Feedback Gathering):</strong> <span data-i18n="teamJ5Desc">เปิดให้ผู้เล่นจริงได้ทดลองเล่น พร้อมรวบรวมความคิดเห็น พฤติกรรมการเล่น และปัญหาที่พบเจอ (Pain Points)</span></li>
+            </ul>
+          </div>
+
+          <!-- Individual Contributions -->
+          <div class="team-roles-grid">
+            <article class="team-member-card">
+              <h4 data-i18n="m1Name">กฤตติยา อาศัยศาสน์</h4>
+              <ul class="team-role-list">
+                <li><strong data-i18n="m1B1Title">กำกับและสร้างภาพต้นแบบ (AI Concept &amp; Visual Direction):</strong> <span data-i18n="m1B1Desc">สร้างภาพ Concept Art ฉาก และตัวละครผ่าน Gemini ให้สอดคล้องกับทิศทางและเนื้อเรื่องของเกม</span></li>
+                <li><strong data-i18n="m1B2Title">ปรับแต่งและยกระดับโมเดล 3 มิติ (3D Asset Refinement &amp; Enhancement):</strong> <span data-i18n="m1B2Desc">นำโมเดล 3D ตั้งต้นของตัวละครและฉากที่สร้างจาก AI Pass (Gemini Enterprise) มาอัปเกรด เก็บรายละเอียด และปรับปรุงคุณภาพเพิ่มเติมให้พร้อมใช้งานจริงในเกม</span></li>
+                <li><strong data-i18n="m1B3Title">ผลิตเสียงประกอบเกม (AI Audio Production):</strong> <span data-i18n="m1B3Desc">ออกแบบและสร้างซาวด์ประกอบเกมด้วย Lyria Clip 3 ผ่าน AI Pass</span></li>
+                <li><strong data-i18n="m1B4Title">ประกอบระบบและเขียนโค้ด (Integration &amp; Manual Coding):</strong> <span data-i18n="m1B4Desc">นำโค้ด ภาพ 3D และเสียงมาประกอบเข้าด้วยกันผ่าน ChatGPT พร้อมลงมือเขียนและแก้ไขโค้ดบางส่วนด้วยตัวเองโดยตรง</span></li>
+                <li><strong data-i18n="m1B5Title">ดีบักและอัปเดตเวอร์ชัน (Debugging &amp; Iteration):</strong> <span data-i18n="m1B5Desc">สลับใช้ Claude และ ChatGPT ในการตรวจสอบ แก้ไขข้อผิดพลาด (Bug) และพัฒนาฟีเจอร์เพิ่มเติมอย่างต่อเนื่องจนถึงเวอร์ชันปัจจุบัน</span></li>
+                <li><strong data-i18n="m1B6Title">วิเคราะห์และออกแบบฟีเจอร์แก้ปัญหา (Pain Point Analysis &amp; Feature Ideation):</strong> <span data-i18n="m1B6Desc">นำฟีดแบคจากผู้เล่นมาวิเคราะห์เพื่อคิดค้นฟีเจอร์ใหม่ๆ รวมถึงปรับปรุงระบบเดิมให้ตอบโจทย์และสร้างประสบการณ์การเล่นที่ดียิ่งขึ้น</span></li>
+              </ul>
+            </article>
+
+            <article class="team-member-card">
+              <h4 data-i18n="m2Name">ธนธรณ์ ประยูรพาณิชย์</h4>
+              <ul class="team-role-list">
+                <li><strong data-i18n="m2B1Title">สร้างโมเดล 3 มิติ (3D Asset Generation):</strong> <span data-i18n="m2B1Desc">แปลงภาพ Concept เป็นโมเดล 3D ทั้งตัวละครและสภาพแวดล้อมในเกมโดยใช้ AI Pass (Gemini Enterprise)</span></li>
+              </ul>
+            </article>
           </div>
         </div>
       </div>
@@ -2551,7 +2662,7 @@
       </div>
       <div class="footer-bottom">
         <span data-i18n="footerTitle">Forgotten Island : เกาะแห่งความทรงจำ</span>
-        <span>Created by Kittiya Asaisart &amp; Thanathon Prayoonpranich</span>
+        <span data-i18n="footerCredits">พัฒนาโดย กฤตติยา อาศัยศาสน์ และ ธนธรณ์ ประยูรพาณิชย์</span>
       </div>
     </div>
   </footer>
@@ -2777,7 +2888,37 @@
         r3B2: 'เพิ่มเสียงพากย์',
         r3B3: 'ทดสอบกับผู้เล่นจริง',
         r3B4: 'อัปเกรด 3D Model (.glb) แยกฉากและตัวละครที่มี Rig / Animation',
+        teamHeaderNames: 'กฤตติยา อาศัยศาสน์ · ธนธรณ์ ประยูรพาณิชย์',
+        teamSharedRole: 'บทบาท: Game Designer, AI Workflow Architect & Developer',
+        teamJointHeading: 'ความรับผิดชอบร่วมกัน',
+        teamJ1Title: 'วางโครงสร้างและระบบเกม (Game Design & System Flow):',
+        teamJ1Desc: 'คิดคอนเซปต์ ออกแบบระบบการเล่น (Game Mechanics) กำหนดลำดับการทำงานของเกม (Flow) และขัดเกลาเนื้อเรื่องทั้งหมดด้วยตัวเอง',
+        teamJ2Title: 'ทดสอบความเป็นไปได้ของระบบ (Concept & Feasibility Validation):',
+        teamJ2Desc: 'ทดลองขึ้นโครงสร้างแนวคิดร่วมกับ ChatGPT และ Google AI Mode เพื่อตรวจสอบความถูกต้องและความเป็นไปได้ก่อนเริ่มพัฒนาจริง',
+        teamJ3Title: 'การบริหารทรัพยากร AI ฟรี (Zero-Budget AI Resource Management):',
+        teamJ3Desc: 'วางกระบวนการพัฒนาด้วย AI ฟรีทั้งหมด 100% ปรับจูน Prompt และแก้ไขโค้ดด้วยตัวเองเพื่อใช้ Free Token และ Credit ให้คุ้มค่าที่สุดโดยไม่มีการ Subscribe',
+        teamJ4Title: 'ทดสอบระบบและคุณภาพเกม (Playtesting & Quality Assurance):',
+        teamJ4Desc: 'ทดสอบการเล่น ระบบการทำงาน (System Flow) และตรวจสอบหาจุดบกพร่อง (Bugs) ของเกมในทุกเวอร์ชันด้วยตัวเองก่อนปล่อยอัปเดต',
+        teamJ5Title: 'เก็บข้อมูลและฟีดแบคจากผู้เล่นจริง (User Testing & Feedback Gathering):',
+        teamJ5Desc: 'เปิดให้ผู้เล่นจริงได้ทดลองเล่น พร้อมรวบรวมความคิดเห็น พฤติกรรมการเล่น และปัญหาที่พบเจอ (Pain Points)',
+        m1Name: 'กฤตติยา อาศัยศาสน์',
+        m1B1Title: 'กำกับและสร้างภาพต้นแบบ (AI Concept & Visual Direction):',
+        m1B1Desc: 'สร้างภาพ Concept Art ฉาก และตัวละครผ่าน Gemini ให้สอดคล้องกับทิศทางและเนื้อเรื่องของเกม',
+        m1B2Title: 'ปรับแต่งและยกระดับโมเดล 3 มิติ (3D Asset Refinement & Enhancement):',
+        m1B2Desc: 'นำโมเดล 3D ตั้งต้นของตัวละครและฉากที่สร้างจาก AI Pass (Gemini Enterprise) มาอัปเกรด เก็บรายละเอียด และปรับปรุงคุณภาพเพิ่มเติมให้พร้อมใช้งานจริงในเกม',
+        m1B3Title: 'ผลิตเสียงประกอบเกม (AI Audio Production):',
+        m1B3Desc: 'ออกแบบและสร้างซาวด์ประกอบเกมด้วย Lyria Clip 3 ผ่าน AI Pass',
+        m1B4Title: 'ประกอบระบบและเขียนโค้ด (Integration & Manual Coding):',
+        m1B4Desc: 'นำโค้ด ภาพ 3D และเสียงมาประกอบเข้าด้วยกันผ่าน ChatGPT พร้อมลงมือเขียนและแก้ไขโค้ดบางส่วนด้วยตัวเองโดยตรง',
+        m1B5Title: 'ดีบักและอัปเดตเวอร์ชัน (Debugging & Iteration):',
+        m1B5Desc: 'สลับใช้ Claude และ ChatGPT ในการตรวจสอบ แก้ไขข้อผิดพลาด (Bug) และพัฒนาฟีเจอร์เพิ่มเติมอย่างต่อเนื่องจนถึงเวอร์ชันปัจจุบัน',
+        m1B6Title: 'วิเคราะห์และออกแบบฟีเจอร์แก้ปัญหา (Pain Point Analysis & Feature Ideation):',
+        m1B6Desc: 'นำฟีดแบคจากผู้เล่นมาวิเคราะห์เพื่อคิดค้นฟีเจอร์ใหม่ๆ รวมถึงปรับปรุงระบบเดิมให้ตอบโจทย์และสร้างประสบการณ์การเล่นที่ดียิ่งขึ้น',
+        m2Name: 'ธนธรณ์ ประยูรพาณิชย์',
+        m2B1Title: 'สร้างโมเดล 3 มิติ (3D Asset Generation):',
+        m2B1Desc: 'แปลงภาพ Concept เป็นโมเดล 3D ทั้งตัวละครและสภาพแวดล้อมในเกมโดยใช้ AI Pass (Gemini Enterprise)',
         footerTitle: 'Forgotten Island : เกาะแห่งความทรงจำ',
+        footerCredits: 'พัฒนาโดย กฤตติยา อาศัยศาสน์ และ ธนธรณ์ ประยูรพาณิชย์',
         memPromptHint: 'ลองเลือกคำตอบเพื่อดูว่าเกมบันทึกบุคลิกภาพไว้เบื้องหลังอย่างไร',
         memSavedPrefix: '✦ บันทึกความทรงจำแล้ว (ซ่อนคะแนนแฝงเบื้องหลัง: ',
         bgmPreview: 'Preview Chapter BGM',
@@ -2923,7 +3064,37 @@
         r3B2: 'Add voice acting',
         r3B3: 'Conduct live playtesting with players',
         r3B4: 'Upgrade to rigged & animated 3D models (.glb) for scenes and characters',
+        teamHeaderNames: 'Kittiya Asaisart · Thanathon Prayoonpranich',
+        teamSharedRole: 'Role: Game Designer, AI Workflow Architect & Developer',
+        teamJointHeading: 'Shared Responsibilities',
+        teamJ1Title: 'Game Design & System Architecture:',
+        teamJ1Desc: 'Designed core game concepts, gameplay mechanics, system flows, and narrative structure independently.',
+        teamJ2Title: 'Feasibility Validation:',
+        teamJ2Desc: 'Prototyped and validated technical feasibility with ChatGPT and Google AI Mode prior to full-scale production.',
+        teamJ3Title: 'Zero-Budget AI Resource Management:',
+        teamJ3Desc: 'Engineered a 100% free-tier AI development pipeline, optimizing prompts and manual code edits to maximize free tokens and credits without paid subscriptions.',
+        teamJ4Title: 'Playtesting & Quality Assurance (QA):',
+        teamJ4Desc: 'Conducted thorough gameplay and system testing across versions to identify bugs and ensure stability before deployment.',
+        teamJ5Title: 'User Testing & Feedback Gathering:',
+        teamJ5Desc: 'Facilitated real-user playtesting sessions to collect player feedback, behavioral insights, and core pain points.',
+        m1Name: 'Kittiya Asaisart',
+        m1B1Title: 'AI Visual & Concept Direction:',
+        m1B1Desc: 'Generated game concepts, character designs, and environment visuals using Gemini aligned with the narrative.',
+        m1B2Title: '3D Asset Refinement & Enhancement:',
+        m1B2Desc: 'Upgraded, refined, and optimized initial 3D character and environment models generated via AI Pass (Gemini Enterprise) to meet final in-game quality standards.',
+        m1B3Title: 'AI Audio Production:',
+        m1B3Desc: 'Created in-game sound effects and audio assets using Lyria Clip 3 via AI Pass.',
+        m1B4Title: 'System Integration & Manual Coding:',
+        m1B4Desc: 'Assembled code, 3D models, and audio assets using ChatGPT, while manually writing and editing code segments for precision.',
+        m1B5Title: 'Debugging & Version Iteration:',
+        m1B5Desc: 'Utilized Claude and ChatGPT interchangeably to troubleshoot bugs, optimize performance, and ship continuous updates.',
+        m1B6Title: 'Pain Point Analysis & Feature Ideation:',
+        m1B6Desc: 'Translated player feedback into actionable solutions by designing new features and refining existing mechanics to improve user experience.',
+        m2Name: 'Thanathon Prayoonpranich',
+        m2B1Title: '3D Asset Generation:',
+        m2B1Desc: 'Converted 2D visual concepts into 3D character and environment models utilizing AI Pass (Gemini Enterprise).',
         footerTitle: 'Forgotten Island : Island of Memories',
+        footerCredits: 'Created by Kittiya Asaisart & Thanathon Prayoonpranich',
         memPromptHint: 'Pick an option to see how the game records hidden personality traits behind the scenes',
         memSavedPrefix: '✦ Memory recorded (hidden traits tracked: ',
         bgmPreview: 'Preview Chapter BGM',
