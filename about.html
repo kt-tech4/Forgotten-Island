@@ -297,6 +297,31 @@
       transform: rotate(15deg);
     }
 
+    .site-lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .site-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
     /* Section Spacing */
     section {
       padding: clamp(68px, 8vw, 116px) 0;
@@ -1719,6 +1744,10 @@
           <span class="live-dot"></span>
           <span id="liveClock">BKK --:--</span>
         </div>
+        <div class="site-lang-switch" role="group" aria-label="Website Language">
+          <button type="button" class="site-lang-btn active" id="siteLangTh" onclick="setSiteLang('th')" data-cursor="ไทย">ไทย</button>
+          <button type="button" class="site-lang-btn" id="siteLangEn" onclick="setSiteLang('en')" data-cursor="EN">EN</button>
+        </div>
         <button class="btn-icon-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Color Mode" title="สลับโหมดสี Dark / Light" data-cursor="MODE">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
@@ -1753,8 +1782,8 @@
 
         <div class="hero-subgrid">
           <div>
-            <div class="hero-thai-title">เกาะแห่งความทรงจำ</div>
-            <p class="hero-hook">
+            <div class="hero-thai-title" data-i18n="heroSubtitle">เกาะแห่งความทรงจำ</div>
+            <p class="hero-hook" data-i18n="heroHook">
               คุณคิดว่ากำลังสำรวจเกาะ แต่บางทีเกาะแห่งนี้อาจกำลังสำรวจตัวคุณอยู่ เกมผจญภัย 3 มิติเชิงจิตวิทยาที่ทุกการเลือกทิ้งร่องรอย และทุกความทรงจำเผยตัวตนที่ซ่อนอยู่
             </p>
             <div class="hero-tagline-en">
@@ -1767,7 +1796,7 @@
               <button type="button" class="btn-pill accent" onclick="openGameBuild()" data-cursor="PLAY">
                 ▶ Play Forgotten Island
               </button>
-              <a href="#chapters" class="btn-pill" data-cursor="EXPLORE">
+              <a href="#chapters" class="btn-pill" data-cursor="EXPLORE" data-i18n="heroExploreBtn">
                 Explore 4 Chapters ↓
               </a>
             </div>
@@ -1876,11 +1905,11 @@
         <div class="concept-grid">
           <div class="concept-sticky reveal">
             <div class="section-eyebrow">01 / CORE CONCEPT &amp; DISTINCTIVE</div>
-            <h2 class="section-title">Quiz ที่ผู้เล่นไม่รู้ตัวว่ากำลังทำ</h2>
-            <p class="section-lead">
+            <h2 class="section-title" data-i18n="conceptTitle">Quiz ที่ผู้เล่นไม่รู้ตัวว่ากำลังทำ</h2>
+            <p class="section-lead" data-i18n="conceptP1">
               จุดเริ่มต้นคือความตั้งใจอยากสร้างเกมผจญภัยและสำรวจที่แฝงจิตวิทยาแนว Quiz เอาไว้ แทนที่จะเป็นหน้า UI ให้กดเลือกคำตอบแล้วโหลดคำถามใหม่ไปเรื่อย ๆ เราอยากลองเปลี่ยนให้เป็นโลก 3 มิติ ที่พาผู้เล่นลงไปเดินสำรวจสถานที่จริงและ Interact กับสิ่งของหรือผู้คนในฉากด้วยตัวเอง เพื่อสร้างความอินเสมือนการสวมบทบาท
             </p>
-            <p class="section-lead" style="margin-top: 16px;">
+            <p class="section-lead" style="margin-top: 16px;" data-i18n="conceptP2">
               เราเลือกแนวเกมจิตวิทยาเพราะเล่นเข้าใจง่าย ใช้เวลาไม่นาน และยังได้ลูกเล่น (Trick) ให้ผู้เล่นเข้าใจว่ากำลังเล่นเกมสำรวจหรือผจญภัย ก่อนจะมาเฉลยตอนท้ายพร้อมผลลัพธ์ ซึ่งสุดท้ายการออกสำรวจเกาะทั้งหมดก็คือการได้สำรวจตัวตนของตัวเองว่าเป็นคนแบบไหนในท้ายเกม
             </p>
           </div>
@@ -1888,26 +1917,26 @@
           <div class="pillar-cards reveal">
             <article class="pillar-card" data-cursor="01">
               <div class="pillar-index">I+ · AUTHENTIC CHOICE</div>
-              <h3>ไม่ใช่แบบทดสอบ</h3>
-              <p>ผลลัพธ์เกิดจากการตัดสินใจในสถานการณ์จริง ไม่ใช่การกรอกแบบสอบถาม ทุกตัวเลือกมีเหตุผลในตัวเอง ไม่มีคำตอบถูกหรือผิด</p>
+              <h3 data-i18n="p1Title">ไม่ใช่แบบทดสอบ</h3>
+              <p data-i18n="p1Desc">ผลลัพธ์เกิดจากการตัดสินใจในสถานการณ์จริง ไม่ใช่การกรอกแบบสอบถาม ทุกตัวเลือกมีเหตุผลในตัวเอง ไม่มีคำตอบถูกหรือผิด</p>
             </article>
 
             <article class="pillar-card" data-cursor="02">
               <div class="pillar-index">II+ · ATMOSPHERE</div>
-              <h3>บอกเล่าด้วยอารมณ์</h3>
-              <p>ธีมแสง สี ฉากคั่นเรื่อง (Story Screens) และเพลงประกอบ 5 แทร็กเปลี่ยนตามบทพร้อมระบบ Fade และภาพ NPC ครบทั้ง 12 เหตุการณ์</p>
+              <h3 data-i18n="p2Title">บอกเล่าด้วยอารมณ์</h3>
+              <p data-i18n="p2Desc">ธีมแสง สี ฉากคั่นเรื่อง (Story Screens) และเพลงประกอบ 5 แทร็กเปลี่ยนตามบทพร้อมระบบ Fade และภาพ NPC ครบทั้ง 12 เหตุการณ์</p>
             </article>
 
             <article class="pillar-card" data-cursor="03">
               <div class="pillar-index">III+ · VIRAL SHARE</div>
-              <h3>แชร์ได้ทันที (TH / EN)</h3>
-              <p>เมื่อจบเรื่อง เกมสร้าง Result Card สรุปบุคลิกภาพและ Trait เด่นทั้งเวอร์ชันไทยและอังกฤษ ให้บันทึกรูปหรือแชร์ลงโซเชียลได้ทันที</p>
+              <h3 data-i18n="p3Title">แชร์ได้ทันที (TH / EN)</h3>
+              <p data-i18n="p3Desc">เมื่อจบเรื่อง เกมสร้าง Result Card สรุปบุคลิกภาพและ Trait เด่นทั้งเวอร์ชันไทยและอังกฤษ ให้บันทึกรูปหรือแชร์ลงโซเชียลได้ทันที</p>
             </article>
 
             <article class="pillar-card" data-cursor="04">
               <div class="pillar-index">IV+ · WEB-FIRST 3D</div>
-              <h3>เปิดเล่นบนเว็บทุกอุปกรณ์</h3>
-              <p>พัฒนาด้วย Three.js รันบนเบราว์เซอร์ได้ทันที รองรับ Desktop, iPad และมือถือ พร้อมระบบ Joystick, Fullscreen และ Save / Continue</p>
+              <h3 data-i18n="p4Title">เปิดเล่นบนเว็บทุกอุปกรณ์</h3>
+              <p data-i18n="p4Desc">พัฒนาด้วย Three.js รันบนเบราว์เซอร์ได้ทันที รองรับ Desktop, iPad และมือถือ พร้อมระบบ Joystick, Fullscreen และ Save / Continue</p>
             </article>
           </div>
         </div>
@@ -1917,14 +1946,14 @@
           <div class="traveler-copy">
             <div>
               <div class="section-eyebrow">BEFORE THE JOURNEY BEGINS</div>
-              <h3 class="section-title" style="font-size: clamp(1.8rem, 3.2vw, 2.6rem);">เลือกตัวตนของคุณ</h3>
-              <p class="section-lead" style="font-size: 1.08rem;">
+              <h3 class="section-title" style="font-size: clamp(1.8rem, 3.2vw, 2.6rem);" data-i18n="travelerTitle">เลือกตัวตนของคุณ</h3>
+              <p class="section-lead" style="font-size: 1.08rem;" data-i18n="travelerDesc">
                 เลือกผู้เดินทางที่คุณต้องการให้เป็นตัวแทนของคุณบนเกาะแห่งนี้ พร้อมออกแบบ 3D Model Turnaround Sheet สไตล์ Low-Poly ครบทุกมุมมองและสีหน้า
               </p>
 
               <div class="traveler-toggle-group">
-                <button class="btn-pill accent" id="btnCharFemale" onclick="selectTraveler('female')" data-cursor="WOMAN">THE WOMAN · ผู้เดินทางหญิง</button>
-                <button class="btn-pill" id="btnCharMale" onclick="selectTraveler('male')" data-cursor="MAN">THE MAN · ผู้เดินทางชาย</button>
+                <button class="btn-pill accent" id="btnCharFemale" onclick="selectTraveler('female')" data-cursor="WOMAN" data-i18n="btnWoman">THE WOMAN · ผู้เดินทางหญิง</button>
+                <button class="btn-pill" id="btnCharMale" onclick="selectTraveler('male')" data-cursor="MAN" data-i18n="btnMan">THE MAN · ผู้เดินทางชาย</button>
                 <button class="btn-pill" id="btnCharSheet" onclick="toggleTravelerSheet()" data-cursor="3D SHEET">ดู 3D Model Sheet</button>
               </div>
             </div>
@@ -1943,18 +1972,18 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow">02 / GAMEPLAY LOOP · ( 1 - 4 )</div>
-          <h2 class="section-title">4 บท · 12 ความทรงจำ</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="chaptersTitle">4 บท · 12 ความทรงจำ</h2>
+          <p class="section-lead" data-i18n="chaptersLead">
             คลิกที่แต่ละบทเพื่อดูแผนผังฉากแบบ Linear Progression ที่ค่อย ๆ เปลี่ยนบรรยากาศจากชายหาดอันอบอุ่น สู่ป่าฤดูใบไม้ร่วง ซากปรักหักพังยามค่ำคืน และประภาคารสีม่วงลึกลับ
           </p>
 
           <div class="loop-flow" aria-label="Core Gameplay Loop">
-            <span>เดินสำรวจ</span><span class="arrow">→</span>
-            <span>ตามเข็มทิศนำทาง</span><span class="arrow">→</span>
-            <span>คุยกับ NPC / สำรวจไอเท็ม</span><span class="arrow">→</span>
-            <span>เลือกคำตอบ</span><span class="arrow">→</span>
-            <span>บันทึกความทรงจำ</span><span class="arrow">→</span>
-            <span>ไปบทถัดไป</span>
+            <span data-i18n="loop1">เดินสำรวจ</span><span class="arrow">→</span>
+            <span data-i18n="loop2">ตามเข็มทิศนำทาง</span><span class="arrow">→</span>
+            <span data-i18n="loop3">คุยกับ NPC / สำรวจไอเท็ม</span><span class="arrow">→</span>
+            <span data-i18n="loop4">เลือกคำตอบ</span><span class="arrow">→</span>
+            <span data-i18n="loop5">บันทึกความทรงจำ</span><span class="arrow">→</span>
+            <span data-i18n="loop6">ไปบทถัดไป</span>
           </div>
         </div>
 
@@ -1966,17 +1995,17 @@
               <img class="chapter-thumb" data-asset="story%20design/Chapter%201.jpeg" alt="Chapter 1 The Shore">
               <div class="chapter-name-group">
                 <h3>The Shore</h3>
-                <span>ชายหาด · โทนอบอุ่นสงบ</span>
+                <span data-i18n="ch1Mood">ชายหาด · โทนอบอุ่นสงบ</span>
               </div>
-              <div class="chapter-events">เสียงขอความช่วยเหลือ, จดหมายที่ถูกพัดมา, คนแปลกหน้า</div>
-              <div class="chapter-count-pill">3 เหตุการณ์ · Map ▾</div>
+              <div class="chapter-events" data-i18n="ch1Events">เสียงขอความช่วยเหลือ, จดหมายที่ถูกพัดมา, คนแปลกหน้า</div>
+              <div class="chapter-count-pill" data-i18n="ch1Count">3 เหตุการณ์ · Map ▾</div>
             </button>
             <div class="chapter-map-drawer">
               <div class="chapter-map-box">
                 <img data-asset="chapter%20design/chapter%201.jpeg" alt="Chapter 1 Linear Map Design">
                 <div class="chapter-map-caption">
                   <strong>Chapter 01 · Linear Map Design</strong>
-                  ชายฝั่งและหาดทรายแสงแดดอบอุ่น พาผู้เล่นทำความคุ้นเคยกับการควบคุม 3D และเข็มทิศนำทางก่อนเริ่มพบความทรงจำแรกทั้ง 3 เหตุการณ์
+                  <span data-i18n="ch1Map">ชายฝั่งและหาดทรายแสงแดดอบอุ่น พาผู้เล่นทำความคุ้นเคยกับการควบคุม 3D และเข็มทิศนำทางก่อนเริ่มพบความทรงจำแรกทั้ง 3 เหตุการณ์</span>
                 </div>
               </div>
             </div>
@@ -1989,17 +2018,17 @@
               <img class="chapter-thumb" data-asset="story%20design/Chapter%202.jpeg" alt="Chapter 2 The Whispers">
               <div class="chapter-name-group">
                 <h3>The Whispers</h3>
-                <span>ป่าใบไม้เปลี่ยนสี · โทนลึกลับตึงเครียด</span>
+                <span data-i18n="ch2Mood">ป่าใบไม้เปลี่ยนสี · โทนลึกลับตึงเครียด</span>
               </div>
-              <div class="chapter-events">ทางแยกและกระดิ่งเก่า, ตุ๊กตา, กระท่อมที่ล็อก และกระจก</div>
-              <div class="chapter-count-pill">4 เหตุการณ์ · Map ▾</div>
+              <div class="chapter-events" data-i18n="ch2Events">ทางแยกและกระดิ่งเก่า, ตุ๊กตา, กระท่อมที่ล็อก และกระจก</div>
+              <div class="chapter-count-pill" data-i18n="ch2Count">4 เหตุการณ์ · Map ▾</div>
             </button>
             <div class="chapter-map-drawer">
               <div class="chapter-map-box">
                 <img data-asset="chapter%20design/chapter%202.jpeg" alt="Chapter 2 Linear Map Design">
                 <div class="chapter-map-caption">
                   <strong>Chapter 02 · Linear Map Design</strong>
-                  เส้นทางผ่านป่าฤดูใบไม้ร่วงสีแดง-ทอง เข้าสู่กระท่อมไม้ที่ถูกล็อกและปริศนาที่เริ่มสะท้อนอารมณ์และความทรงจำภายใน
+                  <span data-i18n="ch2Map">เส้นทางผ่านป่าฤดูใบไม้ร่วงสีแดง-ทอง เข้าสู่กระท่อมไม้ที่ถูกล็อกและปริศนาที่เริ่มสะท้อนอารมณ์และความทรงจำภายใน</span>
                 </div>
               </div>
             </div>
@@ -2012,17 +2041,17 @@
               <img class="chapter-thumb" data-asset="story%20design/Chapter%203.jpeg" alt="Chapter 3 The Truth">
               <div class="chapter-name-group">
                 <h3>The Truth</h3>
-                <span>ซากปรักหักพัง · สีฟ้ากลางคืนหม่นหมอง</span>
+                <span data-i18n="ch3Mood">ซากปรักหักพัง · สีฟ้ากลางคืนหม่นหมอง</span>
               </div>
-              <div class="chapter-events">เสียงบันทึกเทป, ประตูใต้ดิน, ความทรงจำวัยเด็กบนสะพานไม้</div>
-              <div class="chapter-count-pill">3 เหตุการณ์ · Map ▾</div>
+              <div class="chapter-events" data-i18n="ch3Events">เสียงบันทึกเทป, ประตูใต้ดิน, ความทรงจำวัยเด็กบนสะพานไม้</div>
+              <div class="chapter-count-pill" data-i18n="ch3Count">3 เหตุการณ์ · Map ▾</div>
             </button>
             <div class="chapter-map-drawer">
               <div class="chapter-map-box">
                 <img data-asset="chapter%20design/chapter%203.jpeg" alt="Chapter 3 Linear Map Design">
                 <div class="chapter-map-caption">
                   <strong>Chapter 03 · Linear Map Design</strong>
-                  ซากวิหารหินภายใต้แสงจันทร์สีน้ำเงินหม่นหมอง เชื่อมโยงเสียงเทปบันทึกความทรงจำและอดีตที่ถูกลืม
+                  <span data-i18n="ch3Map">ซากวิหารหินภายใต้แสงจันทร์สีน้ำเงินหม่นหมอง เชื่อมโยงเสียงเทปบันทึกความทรงจำและอดีตที่ถูกลืม</span>
                 </div>
               </div>
             </div>
@@ -2035,17 +2064,17 @@
               <img class="chapter-thumb" data-asset="story%20design/Chapter%204.jpeg" alt="Chapter 4 The Last Choice">
               <div class="chapter-name-group">
                 <h3>The Last Choice</h3>
-                <span>ประภาคาร · สีม่วงเข้มชวนค้นหา</span>
+                <span data-i18n="ch4Mood">ประภาคาร · สีม่วงเข้มชวนค้นหา</span>
               </div>
-              <div class="chapter-events">ผู้เฝ้าประภาคาร และหีบความทรงจำแห่งการเลือกครั้งสุดท้าย</div>
-              <div class="chapter-count-pill">2 เหตุการณ์ · Map ▾</div>
+              <div class="chapter-events" data-i18n="ch4Events">ผู้เฝ้าประภาคาร และหีบความทรงจำแห่งการเลือกครั้งสุดท้าย</div>
+              <div class="chapter-count-pill" data-i18n="ch4Count">2 เหตุการณ์ · Map ▾</div>
             </button>
             <div class="chapter-map-drawer">
               <div class="chapter-map-box">
                 <img data-asset="chapter%20design/chapter%204.jpeg" alt="Chapter 4 Linear Map Design">
                 <div class="chapter-map-caption">
                   <strong>Chapter 04 · Linear Map Design</strong>
-                  เส้นทางเลียบหน้าผาโทนสีม่วงเข้มสู่ประภาคารปลายเกาะ จุดหมายสุดท้ายที่รวบรวมคะแนนแฝงทั้ง 8 ค่าเพื่อเปิดเผยตัวตน
+                  <span data-i18n="ch4Map">เส้นทางเลียบหน้าผาโทนสีม่วงเข้มสู่ประภาคารปลายเกาะ จุดหมายสุดท้ายที่รวบรวมคะแนนแฝงทั้ง 8 ค่าเพื่อเปิดเผยตัวตน</span>
                 </div>
               </div>
             </div>
@@ -2060,7 +2089,7 @@
         <div class="reveal">
           <div class="section-eyebrow">03 / ART DIRECTION &amp; VISUAL SHOWCASE</div>
           <h2 class="section-title">Item · NPC · Cinematic Story</h2>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="artLead">
             งานออกแบบศิลป์ทั้งหมดของเกมในสไตล์ Low-Poly Stylized ที่คุมโทนสีและบรรยากาศให้เชื่อมโยงกันตั้งแต่ไอเท็มความทรงจำ ตัวละคร NPC ไปจนถึงฉากเล่าเรื่องคั่นบท
           </p>
         </div>
@@ -2071,23 +2100,23 @@
             <div class="art-block-header">
               <div>
                 <div class="section-eyebrow" style="margin-bottom:6px;">ARTWORK 01</div>
-                <h3>Item · ไอเท็มแห่งความทรงจำ</h3>
+                <h3 data-i18n="art1Title">Item · ไอเท็มแห่งความทรงจำ</h3>
               </div>
-              <p>วัตถุสำคัญทั้ง 4 บทที่ทำหน้าที่เป็นจุด Trigger เนื้อเรื่องและสะท้อนปริศนาในใจผู้เล่น</p>
+              <p data-i18n="art1Desc">วัตถุสำคัญทั้ง 4 บทที่ทำหน้าที่เป็นจุด Trigger เนื้อเรื่องและสะท้อนปริศนาในใจผู้เล่น</p>
             </div>
             <div class="art-grid-2">
               <div class="art-frame light-canvas">
                 <img data-asset="chapter%20design/item%201-2.jpeg" alt="Memory Items Chapter 1-2">
                 <div class="art-frame-caption">
                   <strong>Memory Items · Chapter 01 - 02</strong>
-                  <span>ขวดจดหมาย, กระดิ่ง, ตุ๊กตา, กุญแจ และกระจก</span>
+                  <span data-i18n="art1Cap1">ขวดจดหมาย, กระดิ่ง, ตุ๊กตา, กุญแจ และกระจก</span>
                 </div>
               </div>
               <div class="art-frame light-canvas">
                 <img data-asset="chapter%20design/item%203-4.jpeg" alt="Memory Items Chapter 3-4">
                 <div class="art-frame-caption">
                   <strong>Memory Items · Chapter 03 - 04</strong>
-                  <span>เครื่องเล่นเทป, ประตูใต้ดิน, หีบความทรงจำ และภาพถ่าย</span>
+                  <span data-i18n="art1Cap2">เครื่องเล่นเทป, ประตูใต้ดิน, หีบความทรงจำ และภาพถ่าย</span>
                 </div>
               </div>
             </div>
@@ -2098,34 +2127,34 @@
             <div class="art-block-header">
               <div>
                 <div class="section-eyebrow" style="margin-bottom:6px;">ARTWORK 02</div>
-                <h3>NPC · ตัวละครบนเกาะ</h3>
+                <h3 data-i18n="art2Title">NPC · ตัวละครบนเกาะ</h3>
               </div>
-              <p>แผ่นออกแบบตัวละครครบทุกมุมมองพร้อมภาพพอร์ตเทรตสำหรับฉากบทสนทนาเต็มจอ</p>
+              <p data-i18n="art2Desc">แผ่นออกแบบตัวละครครบทุกมุมมองพร้อมภาพพอร์ตเทรตสำหรับฉากบทสนทนาเต็มจอ</p>
             </div>
             <div class="npc-spotlight-grid">
               <div class="art-frame light-canvas">
                 <img data-asset="chapter%20design/npc.jpeg" alt="NPC Character Turnaround Sheet">
                 <div class="art-frame-caption">
                   <strong>NPC Character Turnaround Sheet</strong>
-                  <span>คนแปลกหน้า, เด็กชาย และวิญญาณแห่งความทรงจำ</span>
+                  <span data-i18n="art2Cap1">คนแปลกหน้า, เด็กชาย และวิญญาณแห่งความทรงจำ</span>
                 </div>
               </div>
               <div class="npc-mini-strip">
                 <div class="npc-mini-card">
                   <img data-asset="npc%20dialog%20ui/1.1.png" alt="Memory Spirit">
-                  <span>วิญญาณความทรงจำ</span>
+                  <span data-i18n="npc1">วิญญาณความทรงจำ</span>
                 </div>
                 <div class="npc-mini-card">
                   <img data-asset="npc%20dialog%20ui/3.1.png" alt="The Stranger">
-                  <span>คนแปลกหน้า</span>
+                  <span data-i18n="npc2">คนแปลกหน้า</span>
                 </div>
                 <div class="npc-mini-card">
                   <img data-asset="npc%20dialog%20ui/10.1.png" alt="Childhood Memory Boy">
-                  <span>ความทรงจำวัยเด็ก</span>
+                  <span data-i18n="npc3">ความทรงจำวัยเด็ก</span>
                 </div>
                 <div class="npc-mini-card">
                   <img data-asset="npc%20dialog%20ui/11.1.png" alt="Lighthouse Keeper">
-                  <span>ผู้เฝ้าประภาคาร</span>
+                  <span data-i18n="npc4">ผู้เฝ้าประภาคาร</span>
                 </div>
               </div>
             </div>
@@ -2136,23 +2165,23 @@
             <div class="art-block-header">
               <div>
                 <div class="section-eyebrow" style="margin-bottom:6px;">ARTWORK 03</div>
-                <h3>Cinematic Story · ฉากเล่าเรื่องคั่นบท</h3>
+                <h3 data-i18n="art3Title">Cinematic Story · ฉากเล่าเรื่องคั่นบท</h3>
               </div>
-              <p>ภาพฉากบรรยากาศเต็มจอสำหรับ Story Screens ที่ค่อย ๆ นำพาอารมณ์ผู้เล่นจากจุดเริ่มต้นสู่บทสรุป</p>
+              <p data-i18n="art3Desc">ภาพฉากบรรยากาศเต็มจอสำหรับ Story Screens ที่ค่อย ๆ นำพาอารมณ์ผู้เล่นจากจุดเริ่มต้นสู่บทสรุป</p>
             </div>
             <div class="art-grid-2">
               <div class="art-frame cover-img">
                 <img data-asset="story%20design/Opening%20Screen.jpeg" alt="Opening Screen Cinematic">
                 <div class="art-frame-caption">
-                  <strong>Opening Screen · จุดเริ่มต้นบนเกาะ</strong>
-                  <span>ท่าเรือไม้และชายหาดยามเช้าก่อนเริ่มการเดินทาง</span>
+                  <strong data-i18n="art3Cap1Title">Opening Screen · จุดเริ่มต้นบนเกาะ</strong>
+                  <span data-i18n="art3Cap1">ท่าเรือไม้และชายหาดยามเช้าก่อนเริ่มการเดินทาง</span>
                 </div>
               </div>
               <div class="art-frame cover-img">
                 <img data-asset="story%20design/Final%20Transition.jpeg" alt="Final Transition Cinematic">
                 <div class="art-frame-caption">
-                  <strong>Final Transition · สู่บทสรุป</strong>
-                  <span>แสงหิ่งห้อยใต้ต้นไม้ใหญ่และประภาคารที่ส่องสว่างกลางทะเล</span>
+                  <strong data-i18n="art3Cap2Title">Final Transition · สู่บทสรุป</strong>
+                  <span data-i18n="art3Cap2">แสงหิ่งห้อยใต้ต้นไม้ใหญ่และประภาคารที่ส่องสว่างกลางทะเล</span>
                 </div>
               </div>
             </div>
@@ -2166,8 +2195,8 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow">04 / GAMEPLAY TRAILER</div>
-          <h2 class="section-title">คลิปตัวอย่างการเล่นเกม</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="trailerTitle">คลิปตัวอย่างการเล่นเกม</h2>
+          <p class="section-lead" data-i18n="trailerLead">
             พื้นที่สำหรับแสดงวิดีโอ Gameplay Trailer จาก YouTube แบบเต็มจอ 16:9 สำหรับเปิดนำเสนอบนโปรเจคเตอร์
           </p>
         </div>
@@ -2177,13 +2206,13 @@
             <div class="trailer-placeholder" id="trailerPlaceholder">
               <div class="trailer-play-badge">▶</div>
               <h3>YouTube Gameplay Trailer</h3>
-              <p>วางลิงก์ YouTube ด้านล่างเพื่อแสดงคลิปทันที หรือใส่ URL ถาวรในตัวแปร <code>YOUTUBE_URL</code> ภายในไฟล์โค้ด</p>
+              <p data-i18n="trailerPlaceholder">วางลิงก์ YouTube ด้านล่างเพื่อแสดงคลิปทันที หรือใส่ URL ถาวรในตัวแปร YOUTUBE_URL ภายในไฟล์โค้ด</p>
             </div>
           </div>
           <div class="trailer-bar">
             <div class="trailer-input-group">
-              <input type="url" id="youtubeInput" class="trailer-input" placeholder="วางลิงก์ YouTube ที่นี่ เช่น about:invalid#zPythonSafez...">
-              <button type="button" class="btn-pill accent" onclick="loadYoutubeFromInput()" data-cursor="LOAD">แสดงคลิป YouTube</button>
+              <input type="url" id="youtubeInput" class="trailer-input" data-i18n-placeholder="trailerInputPh" placeholder="วางลิงก์ YouTube ที่นี่...">
+              <button type="button" class="btn-pill accent" onclick="loadYoutubeFromInput()" data-cursor="LOAD" data-i18n="trailerBtn">แสดงคลิป YouTube</button>
             </div>
           </div>
         </div>
@@ -2195,8 +2224,8 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow">05 / DEVELOPMENT EVOLUTION</div>
-          <h2 class="section-title">พัฒนาการของเกมตั้งแต่เริ่มต้นจนถึงปัจจุบัน</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="evoTitle">พัฒนาการของเกมตั้งแต่เริ่มต้นจนถึงปัจจุบัน</h2>
+          <p class="section-lead" data-i18n="evoLead">
             เปรียบเทียบความเปลี่ยนแปลงของงานภาพ ระบบการเล่น และประสบการณ์ผู้เล่นตั้งแต่ต้นแบบแรกจนถึง Playable Build ปัจจุบัน
           </p>
         </div>
@@ -2207,17 +2236,17 @@
             <div class="evo-media">
               <img data-asset="evolution/early.png" alt="Early Prototype Screenshot" onerror="this.style.display='none'">
               <div class="evo-drop-note">
-                <strong>พื้นที่ใส่ภาพต้นแบบแรก</strong>
-                <span>วางไฟล์ภาพไว้ที่ <code>evolution/early.png</code></span>
+                <strong data-i18n="evoDrop1Title">พื้นที่ใส่ภาพต้นแบบแรก</strong>
+                <span data-i18n="evoDrop1Sub">วางไฟล์ภาพไว้ที่ evolution/early.png</span>
               </div>
             </div>
             <div class="evo-body">
               <div class="evo-stage-tag">STAGE 01 · EARLY PROTOTYPE</div>
-              <h3>ต้นแบบระบบแรกสุด</h3>
+              <h3 data-i18n="evo1Title">ต้นแบบระบบแรกสุด</h3>
               <ul>
-                <li>ทดสอบโลก 3 มิติแบบ Procedural พื้นฐานและมุมกล้อง Third-Person</li>
-                <li>กล่องบทสนทนาและตัวเลือกแบบข้อความเรียบง่ายบนหน้าจอ</li>
-                <li>วางโครงสร้าง 4 บท 12 เหตุการณ์ และระบบคำนวณคะแนน 8 ค่า</li>
+                <li data-i18n="evo1B1">ทดสอบโลก 3 มิติแบบ Procedural พื้นฐานและมุมกล้อง Third-Person</li>
+                <li data-i18n="evo1B2">กล่องบทสนทนาและตัวเลือกแบบข้อความเรียบง่ายบนหน้าจอ</li>
+                <li data-i18n="evo1B3">วางโครงสร้าง 4 บท 12 เหตุการณ์ และระบบคำนวณคะแนน 8 ค่า</li>
               </ul>
             </div>
           </article>
@@ -2227,17 +2256,17 @@
             <div class="evo-media">
               <img data-asset="evolution/mid.png" alt="Mid Development Screenshot" onerror="this.style.display='none'">
               <div class="evo-drop-note">
-                <strong>พื้นที่ใส่ภาพช่วงพัฒนาต่อยอด</strong>
-                <span>วางไฟล์ภาพไว้ที่ <code>evolution/mid.png</code></span>
+                <strong data-i18n="evoDrop2Title">พื้นที่ใส่ภาพช่วงพัฒนาต่อยอด</strong>
+                <span data-i18n="evoDrop2Sub">วางไฟล์ภาพไว้ที่ evolution/mid.png</span>
               </div>
             </div>
             <div class="evo-body">
               <div class="evo-stage-tag">STAGE 02 · VISUAL &amp; UX ITERATION</div>
-              <h3>ยกระดับภาพและประสบการณ์เล่น</h3>
+              <h3 data-i18n="evo2Title">ยกระดับภาพและประสบการณ์เล่น</h3>
               <ul>
-                <li>เพิ่มภาพประกอบบทสนทนา ไอเท็ม และแผ่นออกแบบตัวละคร 3D ชาย-หญิง</li>
-                <li>แยกโทนสีและบรรยากาศชัดเจนครบทั้ง 4 บท พร้อมแผนผัง Linear Map</li>
-                <li>แก้บั๊กมุมกล้อง ปรับปุ่ม Interact และ Virtual Joystick สำหรับมือถือ</li>
+                <li data-i18n="evo2B1">เพิ่มภาพประกอบบทสนทนา ไอเท็ม และแผ่นออกแบบตัวละคร 3D ชาย-หญิง</li>
+                <li data-i18n="evo2B2">แยกโทนสีและบรรยากาศชัดเจนครบทั้ง 4 บท พร้อมแผนผัง Linear Map</li>
+                <li data-i18n="evo2B3">แก้บั๊กมุมกล้อง ปรับปุ่ม Interact และ Virtual Joystick สำหรับมือถือ</li>
               </ul>
             </div>
           </article>
@@ -2247,17 +2276,17 @@
             <div class="evo-media">
               <img data-asset="evolution/current.png" alt="Current Playable Build" onerror="this.style.display='none'">
               <div class="evo-drop-note">
-                <strong>พื้นที่ใส่ภาพเกมเวอร์ชันปัจจุบัน</strong>
-                <span>วางไฟล์ภาพไว้ที่ <code>evolution/current.png</code></span>
+                <strong data-i18n="evoDrop3Title">พื้นที่ใส่ภาพเกมเวอร์ชันปัจจุบัน</strong>
+                <span data-i18n="evoDrop3Sub">วางไฟล์ภาพไว้ที่ evolution/current.png</span>
               </div>
             </div>
             <div class="evo-body">
               <div class="evo-stage-tag">STAGE 03 · CURRENT PLAYABLE BUILD</div>
-              <h3>เวอร์ชันปัจจุบันที่เล่นได้จริง</h3>
+              <h3 data-i18n="evo3Title">เวอร์ชันปัจจุบันที่เล่นได้จริง</h3>
               <ul>
-                <li>ฉากเล่าเรื่อง Cinematic Story Screens และบทสนทนาพร้อมภาพ NPC เต็มจอ</li>
-                <li>รองรับสองภาษา (ไทย / EN), เพลงประกอบ 5 แทร็ก และเข็มทิศลูกศรนำทาง</li>
-                <li>สมุดบันทึกความทรงจำ, Save/Continue และ Result Card แชร์ได้ทั้งไทย-อังกฤษ</li>
+                <li data-i18n="evo3B1">ฉากเล่าเรื่อง Cinematic Story Screens และบทสนทนาพร้อมภาพ NPC เต็มจอ</li>
+                <li data-i18n="evo3B2">รองรับสองภาษา (ไทย / EN), เพลงประกอบ 5 แทร็ก และเข็มทิศลูกศรนำทาง</li>
+                <li data-i18n="evo3B3">สมุดบันทึกความทรงจำ, Save/Continue และ Result Card แชร์ได้ทั้งไทย-อังกฤษ</li>
               </ul>
             </div>
           </article>
@@ -2270,25 +2299,25 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow">06 / HIDDEN PERSONALITY SYSTEM</div>
-          <h2 class="section-title">8 ค่าบุคลิกภาพ · 7 ตอนจบ</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="persTitle">8 ค่าบุคลิกภาพ · 7 ตอนจบ</h2>
+          <p class="section-lead" data-i18n="persLead">
             ทุกตัวเลือกใน 12 เหตุการณ์จะเก็บคะแนนแฝงใน 8 มิติ โดยไม่เปิดเผยระหว่างเล่น เพื่อนำไปประมวลผลเป็นหนึ่งใน 7 Ending พร้อมภาพฉากจบและ Result Card ที่แชร์ได้ทั้งภาษาไทยและอังกฤษ
           </p>
 
           <div class="traits-cloud">
-            <div class="trait-chip"><strong>Empathy</strong><span>ความเข้าใจและใส่ใจผู้อื่น</span></div>
-            <div class="trait-chip"><strong>Curiosity</strong><span>ความอยากรู้อยากเห็น</span></div>
-            <div class="trait-chip"><strong>Courage</strong><span>ความกล้าเผชิญหน้า</span></div>
-            <div class="trait-chip"><strong>Trust</strong><span>ความไว้วางใจ</span></div>
-            <div class="trait-chip"><strong>Independence</strong><span>ความเป็นตัวของตัวเอง</span></div>
-            <div class="trait-chip"><strong>Rationality</strong><span>การใช้เหตุผล</span></div>
-            <div class="trait-chip"><strong>Care</strong><span>ความห่วงใย</span></div>
-            <div class="trait-chip"><strong>Honesty</strong><span>ความซื่อสัตย์</span></div>
+            <div class="trait-chip"><strong>Empathy</strong><span data-i18n="tr1">ความเข้าใจและใส่ใจผู้อื่น</span></div>
+            <div class="trait-chip"><strong>Curiosity</strong><span data-i18n="tr2">ความอยากรู้อยากเห็น</span></div>
+            <div class="trait-chip"><strong>Courage</strong><span data-i18n="tr3">ความกล้าเผชิญหน้า</span></div>
+            <div class="trait-chip"><strong>Trust</strong><span data-i18n="tr4">ความไว้วางใจ</span></div>
+            <div class="trait-chip"><strong>Independence</strong><span data-i18n="tr5">ความเป็นตัวของตัวเอง</span></div>
+            <div class="trait-chip"><strong>Rationality</strong><span data-i18n="tr6">การใช้เหตุผล</span></div>
+            <div class="trait-chip"><strong>Care</strong><span data-i18n="tr7">ความห่วงใย</span></div>
+            <div class="trait-chip"><strong>Honesty</strong><span data-i18n="tr8">ความซื่อสัตย์</span></div>
           </div>
         </div>
 
         <div class="endings-toolbar reveal">
-          <span style="font-size: 1.04rem; color: var(--muted);">เลือกดูฉากจบและ Result Card จริงทั้ง 7 แบบ:</span>
+          <span style="font-size: 1.04rem; color: var(--muted);" data-i18n="endingsPrompt">เลือกดูฉากจบและ Result Card จริงทั้ง 7 แบบ:</span>
           <div class="lang-pill-group" role="group" aria-label="Result Card Language">
             <button class="lang-pill-btn active" id="rcLangTh" onclick="setResultLang('th')">Result Card · ไทย</button>
             <button class="lang-pill-btn" id="rcLangEn" onclick="setResultLang('en')">Result Card · EN</button>
@@ -2343,7 +2372,7 @@
               <div class="result-card-meta">
                 <h4 id="rcCardTitle">Shareable Result Card (TH)</h4>
                 <p id="rcTraits">Signature Traits: Empathy · Care · Trust</p>
-                <span style="font-size: 0.92rem; color: var(--gold);">ภาพการ์ดผลลัพธ์จริงที่ผู้เล่นดาวน์โหลดและแชร์ลงโซเชียลได้ทันที</span>
+                <span style="font-size: 0.92rem; color: var(--gold);" data-i18n="rcShareNote">ภาพการ์ดผลลัพธ์จริงที่ผู้เล่นดาวน์โหลดและแชร์ลงโซเชียลได้ทันที</span>
               </div>
             </div>
           </div>
@@ -2356,8 +2385,8 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow">07 / AI USAGE &amp; TOOLCHAIN</div>
-          <h2 class="section-title">การใช้ AI ในการพัฒนาเกม</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="aiTitle">การใช้ AI ในการพัฒนาเกม</h2>
+          <p class="section-lead" data-i18n="aiLead">
             ทีมขนาดเล็ก 2 คนใช้ AI เป็นพลังเร่งในทุกขั้นตอน ตั้งแต่งานภาพ ดนตรี การเขียนโค้ด Three.js ไปจนถึงการออกแบบเนื้อเรื่อง ทำให้สร้าง Playable Prototype ที่เล่นจบครบ 4 บทพร้อมระบบสองภาษา (TH / EN) ได้รวดเร็ว
           </p>
         </div>
@@ -2365,8 +2394,8 @@
         <!-- Core Challenge: 100% Free AI Workflow -->
         <div class="challenge-banner reveal">
           <div class="section-eyebrow" style="margin-bottom:8px;">MAIN CHALLENGE · 100% FREE AI TIER</div>
-          <h3>สร้างเกมทั้งเกมภายใต้ Free Token และ Free Credit โดยไม่มีการ Subscribe</h3>
-          <p>
+          <h3 data-i18n="chalTitle">สร้างเกมทั้งเกมภายใต้ Free Token และ Free Credit โดยไม่มีการ Subscribe</h3>
+          <p data-i18n="chalDesc">
             โจทย์ท้าทายหลักของทีมคือการพัฒนาเกมทั้งหมดด้วย AI ฟรีเท่านั้น ไม่มีการจ่ายเงินหรือสมัครแพ็กเกจ โดยทีมเป็นผู้วางโครงสร้าง ระบบ และ Flow การเล่นเองทั้งหมด พร้อมพิมพ์แก้ไขโค้ดด้วยตัวเองในส่วนที่ทำได้เพื่อประหยัด Credit และ Token ฟรีของ AI
           </p>
 
@@ -2374,22 +2403,22 @@
             <div class="workflow-step">
               <div class="step-num">STEP 01 · CONCEPT &amp; FEASIBILITY</div>
               <strong>ChatGPT &amp; Google AI Mode</strong>
-              <span>ทดลองในช่วงต้นว่าคอนเซปต์เกม 3 มิติเชิงจิตวิทยาสามารถนำมาสร้างและ Implement บนเว็บได้จริงหรือไม่</span>
+              <span data-i18n="wf1">ทดลองในช่วงต้นว่าคอนเซปต์เกม 3 มิติเชิงจิตวิทยาสามารถนำมาสร้างและ Implement บนเว็บได้จริงหรือไม่</span>
             </div>
             <div class="workflow-step">
               <div class="step-num">STEP 02 · CONCEPT ART &amp; NARRATIVE</div>
               <strong>Gemini</strong>
-              <span>ต่อยอดงาน Concept และสร้าง AI Visual ควบคู่กับการขัดเกลาเนื้อเรื่องและบรรยากาศของแต่ละบท</span>
+              <span data-i18n="wf2">ต่อยอดงาน Concept และสร้าง AI Visual ควบคู่กับการขัดเกลาเนื้อเรื่องและบรรยากาศของแต่ละบท</span>
             </div>
             <div class="workflow-step">
               <div class="step-num">STEP 03 · 3D MODELS &amp; AUDIO</div>
               <strong>AI Pass - Gemini Enterprise &amp; Lyria Clip 3</strong>
-              <span>ใช้ AI Pass - Gemini Enterprise (ฟรี) สร้างโมเดล 3 มิติของฉากและตัวละครจากภาพ Concept และสร้างงานเสียงบน AI Pass ด้วย Lyria Clip 3</span>
+              <span data-i18n="wf3">ใช้ AI Pass - Gemini Enterprise (ฟรี) สร้างโมเดล 3 มิติของฉากและตัวละครจากภาพ Concept และสร้างงานเสียงบน AI Pass ด้วย Lyria Clip 3</span>
             </div>
             <div class="workflow-step">
               <div class="step-num">STEP 04 · INTEGRATION &amp; DEBUGGING</div>
               <strong>ChatGPT &amp; Claude (Human-Directed)</strong>
-              <span>นำทุกชิ้นส่วนมาประกอบบน ChatGPT และใช้ Claude สลับกับ ChatGPT ในการแก้บั๊กและอัปเดตเกมมาอย่างต่อเนื่องจนถึงปัจจุบัน</span>
+              <span data-i18n="wf4">นำทุกชิ้นส่วนมาประกอบบน ChatGPT และใช้ Claude สลับกับ ChatGPT ในการแก้บั๊กและอัปเดตเกมมาอย่างต่อเนื่องจนถึงปัจจุบัน</span>
             </div>
           </div>
         </div>
@@ -2398,48 +2427,48 @@
           <table class="editorial-table">
             <thead>
               <tr>
-                <th>ขั้นตอน / ด้าน</th>
-                <th>เครื่องมือ AI ที่ใช้</th>
-                <th>ใช้อย่างไร</th>
-                <th>คุณค่าต่อเกม</th>
+                <th data-i18n="thArea">ขั้นตอน / ด้าน</th>
+                <th data-i18n="thTools">เครื่องมือ AI ที่ใช้</th>
+                <th data-i18n="thHow">ใช้อย่างไร</th>
+                <th data-i18n="thValue">คุณค่าต่อเกม</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Art / Visual</strong><br><span style="color:var(--muted);font-size:0.94rem;">ออกแบบภาพ</span></td>
+                <td><strong>Art / Visual</strong><br><span style="color:var(--muted);font-size:0.94rem;" data-i18n="aiArtSub">ออกแบบภาพ</span></td>
                 <td>
                   <span class="tool-pill">Gemini Hydrogen</span>
                   <span class="tool-pill">Gemini Enterprise</span>
                 </td>
-                <td>สร้างภาพหน้าเริ่มเกม หน้าเลือกตัวละคร ฉาก Story Design 4 บท + Final Transition แผนผังด่าน ไอเท็ม NPC ภาพประกอบบทสนทนา 12 เหตุการณ์ และ Ending 7 แบบ (แนวนอน/แนวตั้ง) รวมถึง Result Card ไทย-อังกฤษ</td>
-                <td>ทีมขนาดเล็กได้ภาพจำนวนมากในสไตล์ที่ไปทางเดียวกัน ทุกบทมีบรรยากาศเฉพาะ และทุก Ending มีภาพที่ตอบรับกับบุคลิกภาพ</td>
+                <td data-i18n="aiArtHow">สร้างภาพหน้าเริ่มเกม หน้าเลือกตัวละคร ฉาก Story Design 4 บท + Final Transition แผนผังด่าน ไอเท็ม NPC ภาพประกอบบทสนทนา 12 เหตุการณ์ และ Ending 7 แบบ (แนวนอน/แนวตั้ง) รวมถึง Result Card ไทย-อังกฤษ</td>
+                <td data-i18n="aiArtVal">ทีมขนาดเล็กได้ภาพจำนวนมากในสไตล์ที่ไปทางเดียวกัน ทุกบทมีบรรยากาศเฉพาะ และทุก Ending มีภาพที่ตอบรับกับบุคลิกภาพ</td>
               </tr>
               <tr>
-                <td><strong>Audio / Music</strong><br><span style="color:var(--muted);font-size:0.94rem;">ดนตรีและเสียง</span></td>
+                <td><strong>Audio / Music</strong><br><span style="color:var(--muted);font-size:0.94rem;" data-i18n="aiAudioSub">ดนตรีและเสียง</span></td>
                 <td>
                   <span class="tool-pill">Ai Pass - Lyria Clip 3</span>
                 </td>
-                <td>สร้างเพลงประกอบ 5 แทร็ก (<code>chapter0.mp3</code> - <code>chapter4.mp3</code>) พร้อมระบบ Fade และตัวควบคุมระดับเสียง รวมถึงชุดเสียงเอฟเฟกต์ผจญภัย (Adventure SFX pack)</td>
-                <td>ช่วยสร้างอารมณ์ของแต่ละบทให้ชัดเจน จากอบอุ่นสงบที่ชายหาด ไปสู่ความตึงเครียดในป่าและซากปรักหักพัง</td>
+                <td data-i18n="aiAudioHow">สร้างเพลงประกอบ 5 แทร็ก (chapter0.mp3 - chapter4.mp3) พร้อมระบบ Fade และตัวควบคุมระดับเสียง รวมถึงชุดเสียงเอฟเฟกต์ผจญภัย (Adventure SFX pack)</td>
+                <td data-i18n="aiAudioVal">ช่วยสร้างอารมณ์ของแต่ละบทให้ชัดเจน จากอบอุ่นสงบที่ชายหาด ไปสู่ความตึงเครียดในป่าและซากปรักหักพัง</td>
               </tr>
               <tr>
-                <td><strong>Code / Dev</strong><br><span style="color:var(--muted);font-size:0.94rem;">โค้ดและพัฒนาเกม</span></td>
+                <td><strong>Code / Dev</strong><br><span style="color:var(--muted);font-size:0.94rem;" data-i18n="aiCodeSub">โค้ดและพัฒนาเกม</span></td>
                 <td>
                   <span class="tool-pill">Claude</span>
                   <span class="tool-pill">ChatGPT</span>
                   <span class="tool-pill">Gemini Enterprise</span>
                 </td>
-                <td>ช่วยเขียน ปรับปรุง และแก้บั๊กโค้ด Three.js โมเดล 3 มิติแบบ Procedural โลกและแผนที่ 4 บท ระบบเดิน กล้อง Joystick มือถือ/iPad ระบบสองภาษา <code>i18n.js</code> เข็มทิศนำทาง สมุดบันทึก การให้คะแนน 8 ค่า ตรรกะ Ending และหน้า Share OG</td>
-                <td>ได้ Prototype ที่เล่นจบได้เร็ว วนแก้ตามผลทดสอบได้ไว และทีมมีเวลาโฟกัสกับเนื้อเรื่องและประสบการณ์ผู้เล่นมากขึ้น</td>
+                <td data-i18n="aiCodeHow">ช่วยเขียน ปรับปรุง และแก้บั๊กโค้ด Three.js โมเดล 3 มิติแบบ Procedural โลกและแผนที่ 4 บท ระบบเดิน กล้อง Joystick มือถือ/iPad ระบบสองภาษา i18n.js เข็มทิศนำทาง สมุดบันทึก การให้คะแนน 8 ค่า ตรรกะ Ending และหน้า Share OG</td>
+                <td data-i18n="aiCodeVal">ได้ Prototype ที่เล่นจบได้เร็ว วนแก้ตามผลทดสอบได้ไว และทีมมีเวลาโฟกัสกับเนื้อเรื่องและประสบการณ์ผู้เล่นมากขึ้น</td>
               </tr>
               <tr>
-                <td><strong>Design / Narrative</strong><br><span style="color:var(--muted);font-size:0.94rem;">วางแนวคิดและเนื้อเรื่อง</span></td>
+                <td><strong>Design / Narrative</strong><br><span style="color:var(--muted);font-size:0.94rem;" data-i18n="aiDesSub">วางแนวคิดและเนื้อเรื่อง</span></td>
                 <td>
                   <span class="tool-pill">Google AI Mode</span>
                   <span class="tool-pill">ChatGPT</span>
                 </td>
-                <td>ร่างคอนเซ็ปต์หลัก โครงสร้างระบบ Ending 7 แบบ บทสนทนา 12 เหตุการณ์ และฉากเล่าเรื่องคั่นบท (Story Screens) ทั้งภาษาไทยและอังกฤษ</td>
-                <td>วางโครงเรื่องและทางเลือกเชิงจิตวิทยาที่เชื่อมโยงกับทั้ง 8 ค่าบุคลิกภาพได้อย่างเป็นระบบ</td>
+                <td data-i18n="aiDesHow">ร่างคอนเซ็ปต์หลัก โครงสร้างระบบ Ending 7 แบบ บทสนทนา 12 เหตุการณ์ และฉากเล่าเรื่องคั่นบท (Story Screens) ทั้งภาษาไทยและอังกฤษ</td>
+                <td data-i18n="aiDesVal">วางโครงเรื่องและทางเลือกเชิงจิตวิทยาที่เชื่อมโยงกับทั้ง 8 ค่าบุคลิกภาพได้อย่างเป็นระบบ</td>
               </tr>
             </tbody>
           </table>
@@ -2453,7 +2482,7 @@
         <div class="reveal">
           <div class="section-eyebrow">08 / STATUS, ROADMAP &amp; CREATORS</div>
           <h2 class="section-title">In Development : Playable Build</h2>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="roadLead">
             สถานะปัจจุบันของเกมที่เปิดให้ทดลองเล่นจริงบน GitHub Pages แล้ว พร้อมแผนการพัฒนาต่อยอด
           </p>
         </div>
@@ -2461,34 +2490,34 @@
         <div class="roadmap-grid reveal">
           <div class="roadmap-card">
             <div class="pillar-index">01 · PLAYABLE NOW</div>
-            <h3>เล่นได้แล้ววันนี้</h3>
+            <h3 data-i18n="r1Title">เล่นได้แล้ววันนี้</h3>
             <ul>
-              <li>จบครบ 4 บท 12 เหตุการณ์ และ 7 Ending พร้อมหน้าแชร์ OG</li>
-              <li>สลับภาษาไทย / อังกฤษ (TH / EN) ได้ทุกหน้าจอ + ปรับระดับเสียงเพลง</li>
-              <li>เข็มทิศลูกศรนำทาง (Objective Guide), สมุดบันทึกความทรงจำ และ Cinematic Story Screens</li>
-              <li>Save / Continue ผ่าน Browser และบันทึกรูป Result Card ได้ทั้งมือถือและเดสก์ท็อป</li>
+              <li data-i18n="r1B1">จบครบ 4 บท 12 เหตุการณ์ และ 7 Ending พร้อมหน้าแชร์ OG</li>
+              <li data-i18n="r1B2">สลับภาษาไทย / อังกฤษ (TH / EN) ได้ทุกหน้าจอ + ปรับระดับเสียงเพลง</li>
+              <li data-i18n="r1B3">เข็มทิศลูกศรนำทาง (Objective Guide), สมุดบันทึกความทรงจำ และ Cinematic Story Screens</li>
+              <li data-i18n="r1B4">Save / Continue ผ่าน Browser และบันทึกรูป Result Card ได้ทั้งมือถือและเดสก์ท็อป</li>
             </ul>
           </div>
 
           <div class="roadmap-card">
             <div class="pillar-index">02 · TECHNOLOGY</div>
-            <h3>เทคโนโลยี</h3>
+            <h3 data-i18n="r2Title">เทคโนโลยี</h3>
             <ul>
               <li>HTML · CSS · JavaScript · Three.js</li>
-              <li>โมดูลแยกชัดเจน: <code>i18n.js</code>, <code>maps.js</code>, <code>character.js</code>, <code>game.js</code></li>
-              <li>รองรับ Touch / iPad / Mobile Safe-Area, Fullscreen และ Virtual Joystick</li>
-              <li>Deploy จริงแล้วบน GitHub Pages โดยไม่ต้องใช้ Server</li>
+              <li data-i18n="r2B2">โมดูลแยกชัดเจน: i18n.js, maps.js, character.js, game.js</li>
+              <li data-i18n="r2B3">รองรับ Touch / iPad / Mobile Safe-Area, Fullscreen และ Virtual Joystick</li>
+              <li data-i18n="r2B4">Deploy จริงแล้วบน GitHub Pages โดยไม่ต้องใช้ Server</li>
             </ul>
           </div>
 
           <div class="roadmap-card">
             <div class="pillar-index">03 · NEXT STEPS</div>
-            <h3>ขั้นต่อไป</h3>
+            <h3 data-i18n="r3Title">ขั้นต่อไป</h3>
             <ul>
-              <li>ขัดเกลาเนื้อเรื่อง</li>
-              <li>เพิ่มเสียงพากย์</li>
-              <li>ทดสอบกับผู้เล่นจริง</li>
-              <li>อัปเกรด 3D Model (.glb) แยกฉากและตัวละครที่มี Rig / Animation</li>
+              <li data-i18n="r3B1">ขัดเกลาเนื้อเรื่อง</li>
+              <li data-i18n="r3B2">เพิ่มเสียงพากย์</li>
+              <li data-i18n="r3B3">ทดสอบกับผู้เล่นจริง</li>
+              <li data-i18n="r3B4">อัปเกรด 3D Model (.glb) แยกฉากและตัวละครที่มี Rig / Animation</li>
             </ul>
           </div>
         </div>
@@ -2521,7 +2550,7 @@
         </button>
       </div>
       <div class="footer-bottom">
-        <span>Forgotten Island : เกาะแห่งความทรงจำ</span>
+        <span data-i18n="footerTitle">Forgotten Island : เกาะแห่งความทรงจำ</span>
         <span>Created by Kittiya Asaisart &amp; Thanathon Prayoonpranich</span>
       </div>
     </div>
@@ -2604,79 +2633,441 @@
       }
     } catch (e) {}
 
-    // 3. Interactive 4-Chapter Stage + Real Artwork + Real BGM Audio Preview
+    // 3. Bilingual Dictionary (Default: Thai 'th', switchable to English 'en')
+    let siteLang = 'th';
+
+    const i18n = {
+      th: {
+        docTitle: 'Forgotten Island : เกาะแห่งความทรงจำ',
+        heroSubtitle: 'เกาะแห่งความทรงจำ',
+        heroHook: 'คุณคิดว่ากำลังสำรวจเกาะ แต่บางทีเกาะแห่งนี้อาจกำลังสำรวจตัวคุณอยู่ เกมผจญภัย 3 มิติเชิงจิตวิทยาที่ทุกการเลือกทิ้งร่องรอย และทุกความทรงจำเผยตัวตนที่ซ่อนอยู่',
+        heroExploreBtn: 'Explore 4 Chapters ↓',
+        conceptTitle: 'Quiz ที่ผู้เล่นไม่รู้ตัวว่ากำลังทำ',
+        conceptP1: 'จุดเริ่มต้นคือความตั้งใจอยากสร้างเกมผจญภัยและสำรวจที่แฝงจิตวิทยาแนว Quiz เอาไว้ แทนที่จะเป็นหน้า UI ให้กดเลือกคำตอบแล้วโหลดคำถามใหม่ไปเรื่อย ๆ เราอยากลองเปลี่ยนให้เป็นโลก 3 มิติ ที่พาผู้เล่นลงไปเดินสำรวจสถานที่จริงและ Interact กับสิ่งของหรือผู้คนในฉากด้วยตัวเอง เพื่อสร้างความอินเสมือนการสวมบทบาท',
+        conceptP2: 'เราเลือกแนวเกมจิตวิทยาเพราะเล่นเข้าใจง่าย ใช้เวลาไม่นาน และยังได้ลูกเล่น (Trick) ให้ผู้เล่นเข้าใจว่ากำลังเล่นเกมสำรวจหรือผจญภัย ก่อนจะมาเฉลยตอนท้ายพร้อมผลลัพธ์ ซึ่งสุดท้ายการออกสำรวจเกาะทั้งหมดก็คือการได้สำรวจตัวตนของตัวเองว่าเป็นคนแบบไหนในท้ายเกม',
+        p1Title: 'ไม่ใช่แบบทดสอบ',
+        p1Desc: 'ผลลัพธ์เกิดจากการตัดสินใจในสถานการณ์จริง ไม่ใช่การกรอกแบบสอบถาม ทุกตัวเลือกมีเหตุผลในตัวเอง ไม่มีคำตอบถูกหรือผิด',
+        p2Title: 'บอกเล่าด้วยอารมณ์',
+        p2Desc: 'ธีมแสง สี ฉากคั่นเรื่อง (Story Screens) และเพลงประกอบ 5 แทร็กเปลี่ยนตามบทพร้อมระบบ Fade และภาพ NPC ครบทั้ง 12 เหตุการณ์',
+        p3Title: 'แชร์ได้ทันที (TH / EN)',
+        p3Desc: 'เมื่อจบเรื่อง เกมสร้าง Result Card สรุปบุคลิกภาพและ Trait เด่นทั้งเวอร์ชันไทยและอังกฤษ ให้บันทึกรูปหรือแชร์ลงโซเชียลได้ทันที',
+        p4Title: 'เปิดเล่นบนเว็บทุกอุปกรณ์',
+        p4Desc: 'พัฒนาด้วย Three.js รันบนเบราว์เซอร์ได้ทันที รองรับ Desktop, iPad และมือถือ พร้อมระบบ Joystick, Fullscreen และ Save / Continue',
+        travelerTitle: 'เลือกตัวตนของคุณ',
+        travelerDesc: 'เลือกผู้เดินทางที่คุณต้องการให้เป็นตัวแทนของคุณบนเกาะแห่งนี้ พร้อมออกแบบ 3D Model Turnaround Sheet สไตล์ Low-Poly ครบทุกมุมมองและสีหน้า',
+        btnWoman: 'THE WOMAN · ผู้เดินทางหญิง',
+        btnMan: 'THE MAN · ผู้เดินทางชาย',
+        btnSheetOpen: 'ดู 3D Model Sheet',
+        btnSheetClose: 'กลับดูตัวละครในฉาก',
+        chaptersTitle: '4 บท · 12 ความทรงจำ',
+        chaptersLead: 'คลิกที่แต่ละบทเพื่อดูแผนผังฉากแบบ Linear Progression ที่ค่อย ๆ เปลี่ยนบรรยากาศจากชายหาดอันอบอุ่น สู่ป่าฤดูใบไม้ร่วง ซากปรักหักพังยามค่ำคืน และประภาคารสีม่วงลึกลับ',
+        loop1: 'เดินสำรวจ',
+        loop2: 'ตามเข็มทิศนำทาง',
+        loop3: 'คุยกับ NPC / สำรวจไอเท็ม',
+        loop4: 'เลือกคำตอบ',
+        loop5: 'บันทึกความทรงจำ',
+        loop6: 'ไปบทถัดไป',
+        ch1Mood: 'ชายหาด · โทนอบอุ่นสงบ',
+        ch1Events: 'เสียงขอความช่วยเหลือ, จดหมายที่ถูกพัดมา, คนแปลกหน้า',
+        ch1Count: '3 เหตุการณ์ · Map ▾',
+        ch1Map: 'ชายฝั่งและหาดทรายแสงแดดอบอุ่น พาผู้เล่นทำความคุ้นเคยกับการควบคุม 3D และเข็มทิศนำทางก่อนเริ่มพบความทรงจำแรกทั้ง 3 เหตุการณ์',
+        ch2Mood: 'ป่าใบไม้เปลี่ยนสี · โทนลึกลับตึงเครียด',
+        ch2Events: 'ทางแยกและกระดิ่งเก่า, ตุ๊กตา, กระท่อมที่ล็อก และกระจก',
+        ch2Count: '4 เหตุการณ์ · Map ▾',
+        ch2Map: 'เส้นทางผ่านป่าฤดูใบไม้ร่วงสีแดง-ทอง เข้าสู่กระท่อมไม้ที่ถูกล็อกและปริศนาที่เริ่มสะท้อนอารมณ์และความทรงจำภายใน',
+        ch3Mood: 'ซากปรักหักพัง · สีฟ้ากลางคืนหม่นหมอง',
+        ch3Events: 'เสียงบันทึกเทป, ประตูใต้ดิน, ความทรงจำวัยเด็กบนสะพานไม้',
+        ch3Count: '3 เหตุการณ์ · Map ▾',
+        ch3Map: 'ซากวิหารหินภายใต้แสงจันทร์สีน้ำเงินหม่นหมอง เชื่อมโยงเสียงเทปบันทึกความทรงจำและอดีตที่ถูกลืม',
+        ch4Mood: 'ประภาคาร · สีม่วงเข้มชวนค้นหา',
+        ch4Events: 'ผู้เฝ้าประภาคาร และหีบความทรงจำแห่งการเลือกครั้งสุดท้าย',
+        ch4Count: '2 เหตุการณ์ · Map ▾',
+        ch4Map: 'เส้นทางเลียบหน้าผาโทนสีม่วงเข้มสู่ประภาคารปลายเกาะ จุดหมายสุดท้ายที่รวบรวมคะแนนแฝงทั้ง 8 ค่าเพื่อเปิดเผยตัวตน',
+        artLead: 'งานออกแบบศิลป์ทั้งหมดของเกมในสไตล์ Low-Poly Stylized ที่คุมโทนสีและบรรยากาศให้เชื่อมโยงกันตั้งแต่ไอเท็มความทรงจำ ตัวละคร NPC ไปจนถึงฉากเล่าเรื่องคั่นบท',
+        art1Title: 'Item · ไอเท็มแห่งความทรงจำ',
+        art1Desc: 'วัตถุสำคัญทั้ง 4 บทที่ทำหน้าที่เป็นจุด Trigger เนื้อเรื่องและสะท้อนปริศนาในใจผู้เล่น',
+        art1Cap1: 'ขวดจดหมาย, กระดิ่ง, ตุ๊กตา, กุญแจ และกระจก',
+        art1Cap2: 'เครื่องเล่นเทป, ประตูใต้ดิน, หีบความทรงจำ และภาพถ่าย',
+        art2Title: 'NPC · ตัวละครบนเกาะ',
+        art2Desc: 'แผ่นออกแบบตัวละครครบทุกมุมมองพร้อมภาพพอร์ตเทรตสำหรับฉากบทสนทนาเต็มจอ',
+        art2Cap1: 'คนแปลกหน้า, เด็กชาย และวิญญาณแห่งความทรงจำ',
+        npc1: 'วิญญาณความทรงจำ',
+        npc2: 'คนแปลกหน้า',
+        npc3: 'ความทรงจำวัยเด็ก',
+        npc4: 'ผู้เฝ้าประภาคาร',
+        art3Title: 'Cinematic Story · ฉากเล่าเรื่องคั่นบท',
+        art3Desc: 'ภาพฉากบรรยากาศเต็มจอสำหรับ Story Screens ที่ค่อย ๆ นำพาอารมณ์ผู้เล่นจากจุดเริ่มต้นสู่บทสรุป',
+        art3Cap1Title: 'Opening Screen · จุดเริ่มต้นบนเกาะ',
+        art3Cap1: 'ท่าเรือไม้และชายหาดยามเช้าก่อนเริ่มการเดินทาง',
+        art3Cap2Title: 'Final Transition · สู่บทสรุป',
+        art3Cap2: 'แสงหิ่งห้อยใต้ต้นไม้ใหญ่และประภาคารที่ส่องสว่างกลางทะเล',
+        trailerTitle: 'คลิปตัวอย่างการเล่นเกม',
+        trailerLead: 'พื้นที่สำหรับแสดงวิดีโอ Gameplay Trailer จาก YouTube แบบเต็มจอ 16:9 สำหรับเปิดนำเสนอบนโปรเจคเตอร์',
+        trailerPlaceholder: 'วางลิงก์ YouTube ด้านล่างเพื่อแสดงคลิปทันที หรือใส่ URL ถาวรในตัวแปร YOUTUBE_URL ภายในไฟล์โค้ด',
+        trailerInputPh: 'วางลิงก์ YouTube ที่นี่...',
+        trailerBtn: 'แสดงคลิป YouTube',
+        evoTitle: 'พัฒนาการของเกมตั้งแต่เริ่มต้นจนถึงปัจจุบัน',
+        evoLead: 'เปรียบเทียบความเปลี่ยนแปลงของงานภาพ ระบบการเล่น และประสบการณ์ผู้เล่นตั้งแต่ต้นแบบแรกจนถึง Playable Build ปัจจุบัน',
+        evoDrop1Title: 'พื้นที่ใส่ภาพต้นแบบแรก',
+        evoDrop1Sub: 'วางไฟล์ภาพไว้ที่ evolution/early.png',
+        evo1Title: 'ต้นแบบระบบแรกสุด',
+        evo1B1: 'ทดสอบโลก 3 มิติแบบ Procedural พื้นฐานและมุมกล้อง Third-Person',
+        evo1B2: 'กล่องบทสนทนาและตัวเลือกแบบข้อความเรียบง่ายบนหน้าจอ',
+        evo1B3: 'วางโครงสร้าง 4 บท 12 เหตุการณ์ และระบบคำนวณคะแนน 8 ค่า',
+        evoDrop2Title: 'พื้นที่ใส่ภาพช่วงพัฒนาต่อยอด',
+        evoDrop2Sub: 'วางไฟล์ภาพไว้ที่ evolution/mid.png',
+        evo2Title: 'ยกระดับภาพและประสบการณ์เล่น',
+        evo2B1: 'เพิ่มภาพประกอบบทสนทนา ไอเท็ม และแผ่นออกแบบตัวละคร 3D ชาย-หญิง',
+        evo2B2: 'แยกโทนสีและบรรยากาศชัดเจนครบทั้ง 4 บท พร้อมแผนผัง Linear Map',
+        evo2B3: 'แก้บั๊กมุมกล้อง ปรับปุ่ม Interact และ Virtual Joystick สำหรับมือถือ',
+        evoDrop3Title: 'พื้นที่ใส่ภาพเกมเวอร์ชันปัจจุบัน',
+        evoDrop3Sub: 'วางไฟล์ภาพไว้ที่ evolution/current.png',
+        evo3Title: 'เวอร์ชันปัจจุบันที่เล่นได้จริง',
+        evo3B1: 'ฉากเล่าเรื่อง Cinematic Story Screens และบทสนทนาพร้อมภาพ NPC เต็มจอ',
+        evo3B2: 'รองรับสองภาษา (ไทย / EN), เพลงประกอบ 5 แทร็ก และเข็มทิศลูกศรนำทาง',
+        evo3B3: 'สมุดบันทึกความทรงจำ, Save/Continue และ Result Card แชร์ได้ทั้งไทย-อังกฤษ',
+        persTitle: '8 ค่าบุคลิกภาพ · 7 ตอนจบ',
+        persLead: 'ทุกตัวเลือกใน 12 เหตุการณ์จะเก็บคะแนนแฝงใน 8 มิติ โดยไม่เปิดเผยระหว่างเล่น เพื่อนำไปประมวลผลเป็นหนึ่งใน 7 Ending พร้อมภาพฉากจบและ Result Card ที่แชร์ได้ทั้งภาษาไทยและอังกฤษ',
+        tr1: 'ความเข้าใจและใส่ใจผู้อื่น',
+        tr2: 'ความอยากรู้อยากเห็น',
+        tr3: 'ความกล้าเผชิญหน้า',
+        tr4: 'ความไว้วางใจ',
+        tr5: 'ความเป็นตัวของตัวเอง',
+        tr6: 'การใช้เหตุผล',
+        tr7: 'ความห่วงใย',
+        tr8: 'ความซื่อสัตย์',
+        endingsPrompt: 'เลือกดูฉากจบและ Result Card จริงทั้ง 7 แบบ:',
+        rcShareNote: 'ภาพการ์ดผลลัพธ์จริงที่ผู้เล่นดาวน์โหลดและแชร์ลงโซเชียลได้ทันที',
+        aiTitle: 'การใช้ AI ในการพัฒนาเกม',
+        aiLead: 'ทีมขนาดเล็ก 2 คนใช้ AI เป็นพลังเร่งในทุกขั้นตอน ตั้งแต่งานภาพ ดนตรี การเขียนโค้ด Three.js ไปจนถึงการออกแบบเนื้อเรื่อง ทำให้สร้าง Playable Prototype ที่เล่นจบครบ 4 บทพร้อมระบบสองภาษา (TH / EN) ได้รวดเร็ว',
+        chalTitle: 'สร้างเกมทั้งเกมภายใต้ Free Token และ Free Credit โดยไม่มีการ Subscribe',
+        chalDesc: 'โจทย์ท้าทายหลักของทีมคือการพัฒนาเกมทั้งหมดด้วย AI ฟรีเท่านั้น ไม่มีการจ่ายเงินหรือสมัครแพ็กเกจ โดยทีมเป็นผู้วางโครงสร้าง ระบบ และ Flow การเล่นเองทั้งหมด พร้อมพิมพ์แก้ไขโค้ดด้วยตัวเองในส่วนที่ทำได้เพื่อประหยัด Credit และ Token ฟรีของ AI',
+        wf1: 'ทดลองในช่วงต้นว่าคอนเซปต์เกม 3 มิติเชิงจิตวิทยาสามารถนำมาสร้างและ Implement บนเว็บได้จริงหรือไม่',
+        wf2: 'ต่อยอดงาน Concept และสร้าง AI Visual ควบคู่กับการขัดเกลาเนื้อเรื่องและบรรยากาศของแต่ละบท',
+        wf3: 'ใช้ AI Pass - Gemini Enterprise (ฟรี) สร้างโมเดล 3 มิติของฉากและตัวละครจากภาพ Concept และสร้างงานเสียงบน AI Pass ด้วย Lyria Clip 3',
+        wf4: 'นำทุกชิ้นส่วนมาประกอบบน ChatGPT และใช้ Claude สลับกับ ChatGPT ในการแก้บั๊กและอัปเดตเกมมาอย่างต่อเนื่องจนถึงปัจจุบัน',
+        thArea: 'ขั้นตอน / ด้าน',
+        thTools: 'เครื่องมือ AI ที่ใช้',
+        thHow: 'ใช้อย่างไร',
+        thValue: 'คุณค่าต่อเกม',
+        aiArtSub: 'ออกแบบภาพ',
+        aiArtHow: 'สร้างภาพหน้าเริ่มเกม หน้าเลือกตัวละคร ฉาก Story Design 4 บท + Final Transition แผนผังด่าน ไอเท็ม NPC ภาพประกอบบทสนทนา 12 เหตุการณ์ และ Ending 7 แบบ (แนวนอน/แนวตั้ง) รวมถึง Result Card ไทย-อังกฤษ',
+        aiArtVal: 'ทีมขนาดเล็กได้ภาพจำนวนมากในสไตล์ที่ไปทางเดียวกัน ทุกบทมีบรรยากาศเฉพาะ และทุก Ending มีภาพที่ตอบรับกับบุคลิกภาพ',
+        aiAudioSub: 'ดนตรีและเสียง',
+        aiAudioHow: 'สร้างเพลงประกอบ 5 แทร็ก (chapter0.mp3 - chapter4.mp3) พร้อมระบบ Fade และตัวควบคุมระดับเสียง รวมถึงชุดเสียงเอฟเฟกต์ผจญภัย (Adventure SFX pack)',
+        aiAudioVal: 'ช่วยสร้างอารมณ์ของแต่ละบทให้ชัดเจน จากอบอุ่นสงบที่ชายหาด ไปสู่ความตึงเครียดในป่าและซากปรักหักพัง',
+        aiCodeSub: 'โค้ดและพัฒนาเกม',
+        aiCodeHow: 'ช่วยเขียน ปรับปรุง และแก้บั๊กโค้ด Three.js โมเดล 3 มิติแบบ Procedural โลกและแผนที่ 4 บท ระบบเดิน กล้อง Joystick มือถือ/iPad ระบบสองภาษา i18n.js เข็มทิศนำทาง สมุดบันทึก การให้คะแนน 8 ค่า ตรรกะ Ending และหน้า Share OG',
+        aiCodeVal: 'ได้ Prototype ที่เล่นจบได้เร็ว วนแก้ตามผลทดสอบได้ไว และทีมมีเวลาโฟกัสกับเนื้อเรื่องและประสบการณ์ผู้เล่นมากขึ้น',
+        aiDesSub: 'วางแนวคิดและเนื้อเรื่อง',
+        aiDesHow: 'ร่างคอนเซ็ปต์หลัก โครงสร้างระบบ Ending 7 แบบ บทสนทนา 12 เหตุการณ์ และฉากเล่าเรื่องคั่นบท (Story Screens) ทั้งภาษาไทยและอังกฤษ',
+        aiDesVal: 'วางโครงเรื่องและทางเลือกเชิงจิตวิทยาที่เชื่อมโยงกับทั้ง 8 ค่าบุคลิกภาพได้อย่างเป็นระบบ',
+        roadLead: 'สถานะปัจจุบันของเกมที่เปิดให้ทดลองเล่นจริงบน GitHub Pages แล้ว พร้อมแผนการพัฒนาต่อยอด',
+        r1Title: 'เล่นได้แล้ววันนี้',
+        r1B1: 'จบครบ 4 บท 12 เหตุการณ์ และ 7 Ending พร้อมหน้าแชร์ OG',
+        r1B2: 'สลับภาษาไทย / อังกฤษ (TH / EN) ได้ทุกหน้าจอ + ปรับระดับเสียงเพลง',
+        r1B3: 'เข็มทิศลูกศรนำทาง (Objective Guide), สมุดบันทึกความทรงจำ และ Cinematic Story Screens',
+        r1B4: 'Save / Continue ผ่าน Browser และบันทึกรูป Result Card ได้ทั้งมือถือและเดสก์ท็อป',
+        r2Title: 'เทคโนโลยี',
+        r2B2: 'โมดูลแยกชัดเจน: i18n.js, maps.js, character.js, game.js',
+        r2B3: 'รองรับ Touch / iPad / Mobile Safe-Area, Fullscreen และ Virtual Joystick',
+        r2B4: 'Deploy จริงแล้วบน GitHub Pages โดยไม่ต้องใช้ Server',
+        r3Title: 'ขั้นต่อไป',
+        r3B1: 'ขัดเกลาเนื้อเรื่อง',
+        r3B2: 'เพิ่มเสียงพากย์',
+        r3B3: 'ทดสอบกับผู้เล่นจริง',
+        r3B4: 'อัปเกรด 3D Model (.glb) แยกฉากและตัวละครที่มี Rig / Animation',
+        footerTitle: 'Forgotten Island : เกาะแห่งความทรงจำ',
+        memPromptHint: 'ลองเลือกคำตอบเพื่อดูว่าเกมบันทึกบุคลิกภาพไว้เบื้องหลังอย่างไร',
+        memSavedPrefix: '✦ บันทึกความทรงจำแล้ว (ซ่อนคะแนนแฝงเบื้องหลัง: ',
+        bgmPreview: 'Preview Chapter BGM',
+        bgmPlaying: 'Playing · Pause BGM'
+      },
+      en: {
+        docTitle: 'Forgotten Island : Island of Memories',
+        heroSubtitle: 'Island of Memories',
+        heroHook: 'You think you are exploring an island, yet perhaps the island is exploring you. A 3D psychological mystery adventure where every choice leaves a trace and every memory reveals who you truly are.',
+        heroExploreBtn: 'Explore 4 Chapters ↓',
+        conceptTitle: 'A Quiz You Never Realize You Are Taking',
+        conceptP1: 'It began with a simple idea: blending an exploration adventure with a psychological personality quiz. Instead of static UI screens where players click answers and load the next question, we built a 3D world where you walk through real environments and interact directly with objects and characters, creating genuine role-playing immersion.',
+        conceptP2: 'We chose a psychological experience because it is intuitive, quick to play, and carries a playful twist: players believe they are simply exploring a mysterious island, only to discover at the end that the entire journey was a quiet exploration of themselves.',
+        p1Title: 'Not a Questionnaire',
+        p1Desc: 'Results emerge from authentic decisions in living scenarios rather than survey forms. Every choice has its own reason, with no right or wrong answer.',
+        p2Title: 'Told Through Atmosphere',
+        p2Desc: 'Lighting, color palettes, cinematic Story Screens, and 5 adaptive BGM tracks with smooth fade transitions evolve across all 12 encounters.',
+        p3Title: 'Instant Sharing (TH / EN)',
+        p3Desc: 'At the end of the journey, the game generates a shareable Result Card highlighting your ending and signature traits in both Thai and English.',
+        p4Title: 'Web-First 3D Everywhere',
+        p4Desc: 'Built with Three.js to run directly in any browser across Desktop, iPad, and Mobile, complete with Virtual Joystick, Fullscreen, and Save / Continue.',
+        travelerTitle: 'Choose Your Traveler',
+        travelerDesc: 'Select the traveler who represents you on the island, complete with custom Low-Poly 3D Model Turnaround Sheets covering every angle and expression.',
+        btnWoman: 'THE WOMAN · Female Traveler',
+        btnMan: 'THE MAN · Male Traveler',
+        btnSheetOpen: 'View 3D Model Sheet',
+        btnSheetClose: 'Back to Character View',
+        chaptersTitle: '4 Chapters · 12 Memories',
+        chaptersLead: 'Click any chapter to inspect its Linear Progression map blueprint as the mood shifts from a warm sunlit shore to an autumn forest, moonlit ruins, and a mysterious violet lighthouse.',
+        loop1: 'Explore in 3D',
+        loop2: 'Follow Compass Guide',
+        loop3: 'Meet NPCs / Inspect Items',
+        loop4: 'Make a Choice',
+        loop5: 'Record Memory',
+        loop6: 'Advance Chapter',
+        ch1Mood: 'The Beach · Warm & Calm Tone',
+        ch1Events: 'Cry for Help, Wet Letter in a Bottle, The Stranger',
+        ch1Count: '3 Events · Map ▾',
+        ch1Map: 'A sunlit coastline that introduces 3D exploration controls and the guiding compass before uncovering the first three memories.',
+        ch2Mood: 'Autumn Forest · Mysterious & Tense Tone',
+        ch2Events: 'Crossroads & Old Bell, Stitched Doll, Locked Cabin, and Mirror',
+        ch2Count: '4 Events · Map ▾',
+        ch2Map: 'A crimson-and-gold forest trail leading to a locked wooden cabin and puzzles that begin reflecting inner emotions and memories.',
+        ch3Mood: 'Ancient Ruins · Melancholic Night Blue',
+        ch3Events: 'Cassette Tape Recording, Underground Trapdoor, Childhood Memory on the Bridge',
+        ch3Count: '3 Events · Map ▾',
+        ch3Map: 'Moonlit stone ruins bathed in deep night blue, connecting recorded fragments and forgotten moments from the past.',
+        ch4Mood: 'The Lighthouse · Deep Enigmatic Violet',
+        ch4Events: 'The Lighthouse Keeper and the Final Memory Chest',
+        ch4Count: '2 Events · Map ▾',
+        ch4Map: 'A violet cliffside path leading to the lighthouse at the edge of the island, where all 8 hidden traits converge to reveal your ending.',
+        artLead: 'Low-Poly Stylized art direction crafted with cohesive lighting and color moods across memory items, NPC casts, and full-screen cinematic story transitions.',
+        art1Title: 'Item · Objects of Memory',
+        art1Desc: 'Key interactive objects across all 4 chapters that trigger narrative events and reflect inner choices.',
+        art1Cap1: 'Message Bottle, Old Bell, Stitched Doll, Antique Key, and Mirror',
+        art1Cap2: 'Cassette Player, Underground Trapdoor, Memory Chest, and Photograph',
+        art2Title: 'NPC · Voices on the Island',
+        art2Desc: 'Full multi-angle character turnaround sheets paired with full-screen dialogue portraits.',
+        art2Cap1: 'The Stranger, Childhood Boy, and Memory Spirit',
+        npc1: 'Memory Spirit',
+        npc2: 'The Stranger',
+        npc3: 'Childhood Memory',
+        npc4: 'Lighthouse Keeper',
+        art3Title: 'Cinematic Story · Narrative Screens',
+        art3Desc: 'Full-bleed atmospheric illustrations for Story Screens that guide the player emotionally from arrival to finale.',
+        art3Cap1Title: 'Opening Screen · Arrival on the Island',
+        art3Cap1: 'Wooden pier and quiet morning shoreline before the journey begins',
+        art3Cap2Title: 'Final Transition · Toward the Finale',
+        art3Cap2: 'Glowing fireflies beneath the great tree overlooking the distant lighthouse',
+        trailerTitle: 'Gameplay Trailer',
+        trailerLead: 'Dedicated 16:9 widescreen cinema frame for presenting the YouTube Gameplay Trailer on a projector.',
+        trailerPlaceholder: 'Paste a YouTube link below to preview immediately, or set a permanent link in the YOUTUBE_URL constant inside the file.',
+        trailerInputPh: 'Paste YouTube link here...',
+        trailerBtn: 'Load YouTube Video',
+        evoTitle: 'Game Development Evolution',
+        evoLead: 'A visual comparison of how visuals, gameplay systems, and player experience evolved from the earliest prototype to the current playable build.',
+        evoDrop1Title: 'Early Prototype Screenshot Slot',
+        evoDrop1Sub: 'Place image file at evolution/early.png',
+        evo1Title: 'Initial System Prototype',
+        evo1B1: 'Tested foundational procedural 3D world and Third-Person camera',
+        evo1B2: 'Simple text-based dialogue box and choice overlay on screen',
+        evo1B3: 'Established 4 chapters, 12 events, and the 8-trait hidden scoring logic',
+        evoDrop2Title: 'Mid-Development Screenshot Slot',
+        evoDrop2Sub: 'Place image file at evolution/mid.png',
+        evo2Title: 'Visual & UX Refinement',
+        evo2B1: 'Added dialogue illustrations, memory items, and male/female 3D character sheets',
+        evo2B2: 'Separated distinct visual moods across all 4 chapters with Linear Map layouts',
+        evo2B3: 'Fixed camera orientation, refined Interact controls, and tuned Mobile Joystick',
+        evoDrop3Title: 'Current Playable Build Screenshot Slot',
+        evoDrop3Sub: 'Place image file at evolution/current.png',
+        evo3Title: 'Current Playable Build',
+        evo3B1: 'Full Cinematic Story Screens and full-screen NPC dialogue portraits',
+        evo3B2: 'Bilingual support (TH / EN), 5 adaptive BGM tracks, and Guiding Compass Arrow',
+        evo3B3: 'Memory Journal, browser Save/Continue, and TH/EN shareable Result Cards',
+        persTitle: '8 Personality Traits · 7 Endings',
+        persLead: 'Every choice across the 12 encounters quietly tallies 8 hidden personality dimensions without showing scores during play, culminating in 1 of 7 Endings with custom artwork and bilingual Result Cards.',
+        tr1: 'Understanding and compassion for others',
+        tr2: 'Desire to question and discover',
+        tr3: 'Willingness to face the unknown',
+        tr4: 'Openness to believe in others',
+        tr5: 'Self-reliance and autonomy',
+        tr6: 'Logical and measured thinking',
+        tr7: 'Protecting and looking after others',
+        tr8: 'Truthfulness with self and others',
+        endingsPrompt: 'Explore all 7 Endings and real shareable Result Cards:',
+        rcShareNote: 'Actual shareable Result Card artwork that players can save and share directly on social media',
+        aiTitle: 'AI in Game Development',
+        aiLead: 'A 2-person team leveraged AI as a creative accelerator across art, music, Three.js coding, and narrative design to ship a complete 4-chapter bilingual playable build.',
+        chalTitle: 'Built Entirely on Free Tokens & Free Credits With Zero Subscriptions',
+        chalDesc: 'Our main challenge was building the entire game using only free AI tiers without any paid subscriptions. Our team designed the full architecture, systems, and gameplay flow ourselves, and manually edited code wherever possible to conserve free AI credits and tokens.',
+        wf1: 'Tested early feasibility with ChatGPT and Google AI Mode to verify that a 3D psychological web game could be built and implemented.',
+        wf2: 'Expanded concept art and AI visuals on Gemini while refining the story and emotional pacing of each chapter.',
+        wf3: 'Used free AI Pass - Gemini Enterprise to turn concept visuals into 3D scene and character models, and crafted audio on AI Pass with Lyria Clip 3.',
+        wf4: 'Assembled all components with ChatGPT and alternated between Claude and ChatGPT for iterative debugging and updates through the current build.',
+        thArea: 'Discipline / Stage',
+        thTools: 'AI Tools Used',
+        thHow: 'How It Was Used',
+        thValue: 'Value to the Game',
+        aiArtSub: 'Visual Design',
+        aiArtHow: 'Generated title screen, character select, 4-chapter Story Screens + Final Transition, map layouts, items, NPCs, 12 dialogue scenes, 7 Endings (landscape & portrait), and TH/EN Result Cards.',
+        aiArtVal: 'Enabled a small team to produce a large cohesive art library with distinct moods per chapter and personalized ending artwork.',
+        aiAudioSub: 'Music & Sound',
+        aiAudioHow: 'Created 5 BGM tracks (chapter0.mp3 - chapter4.mp3) with smooth fade transitions, volume controls, and an Adventure SFX pack.',
+        aiAudioVal: 'Shapes the emotional arc of every chapter, shifting from calm coastal warmth to tense forest and moonlit ruins.',
+        aiCodeSub: 'Game Programming',
+        aiCodeHow: 'Assisted in writing, refactoring, and debugging Three.js code, procedural 3D models, 4 chapter maps, movement, camera, mobile/iPad Joystick, i18n.js, Guiding Compass, Journal, 8-trait scoring, and Ending logic.',
+        aiCodeVal: 'Accelerated playable prototyping and bug-fix cycles so the team could focus more deeply on storytelling and player experience.',
+        aiDesSub: 'Concept & Narrative',
+        aiDesHow: 'Drafted the core concept, 7-ending framework, 12 memory dialogues, and bilingual Story Screens in Thai and English.',
+        aiDesVal: 'Structured meaningful psychological choices that map cleanly onto all 8 hidden personality traits.',
+        roadLead: 'Current playable status live on GitHub Pages along with our next development milestones.',
+        r1Title: 'Playable Today',
+        r1B1: 'Complete 4 chapters, 12 memories, and 7 Endings with OG share pages',
+        r1B2: 'Instant Thai / English (TH / EN) switching on every screen + BGM volume control',
+        r1B3: 'Guiding Compass Arrow (Objective Guide), Memory Journal, and Cinematic Story Screens',
+        r1B4: 'Browser Save / Continue and Result Card image saving on mobile and desktop',
+        r2Title: 'Technology',
+        r2B2: 'Modular codebase: i18n.js, maps.js, character.js, game.js',
+        r2B3: 'Touch / iPad / Mobile Safe-Area support, Fullscreen mode, and Virtual Joystick',
+        r2B4: 'Deployed live on GitHub Pages with zero backend server required',
+        r3Title: 'Next Steps',
+        r3B1: 'Polish narrative and dialogue',
+        r3B2: 'Add voice acting',
+        r3B3: 'Conduct live playtesting with players',
+        r3B4: 'Upgrade to rigged & animated 3D models (.glb) for scenes and characters',
+        footerTitle: 'Forgotten Island : Island of Memories',
+        memPromptHint: 'Pick an option to see how the game records hidden personality traits behind the scenes',
+        memSavedPrefix: '✦ Memory recorded (hidden traits tracked: ',
+        bgmPreview: 'Preview Chapter BGM',
+        bgmPlaying: 'Playing · Pause BGM'
+      }
+    };
+
+    // 4. Interactive 4-Chapter Stage + Real Artwork + Real BGM Audio Preview (TH & EN)
     const chapterStages = {
       shore: {
         bg: 'story%20design/Chapter%201.jpeg',
         bgm: 'sound/chapter1.mp3',
         portrait: 'npc%20dialog%20ui/2.1.png',
         kicker: 'CHAPTER 01 · THE SHORE · 3 EVENTS',
-        title: 'ชายหาดแห่งความทรงจำ',
-        desc: 'จุดเริ่มต้นของการเดินทางบนชายหาดที่อบอุ่นและสงบ เสียงขอความช่วยเหลือจากอีกฝั่ง จดหมายที่ถูกคลื่นพัดมา และคนแปลกหน้า บรรยากาศที่สวยงามก่อนความผิดปกติจะค่อย ๆ เผยตัว',
-        tags: ['เสียงขอความช่วยเหลือ', 'จดหมายที่เปียกน้ำ', 'คนแปลกหน้า', 'BGM: chapter1.mp3'],
-        memChapter: 'MEMORY 2 / 12 · CHAPTER 1',
-        memTitle: 'จดหมายที่เปียกน้ำ',
-        memPrompt: 'ข้างขวดแก้วมีจดหมายฉบับหนึ่ง หมึกบางส่วนเลือนหาย แต่ยังอ่านได้ว่า “ถ้าคุณกลับมา อย่าลืมว่าฉันรออยู่ตรงนี้” ไม่มีชื่อผู้ส่ง',
-        choices: [
-          { letter: 'A', text: 'เปิดอ่านทุกบรรทัด แม้กระดาษจะขาด', trait: 'Curiosity + Honesty' },
-          { letter: 'B', text: 'เก็บจดหมายไว้ เผื่อมีเบาะแสภายหลัง', trait: 'Rationality + Care' },
-          { letter: 'C', text: 'วางมันกลับที่เดิม เหมือนมันไม่ใช่ของเรา', trait: 'Empathy + Trust' },
-          { letter: 'D', text: 'ฉีกส่วนที่อ่านไม่ออกทิ้ง', trait: 'Independence + Courage' }
-        ]
+        th: {
+          title: 'ชายหาดแห่งความทรงจำ',
+          desc: 'จุดเริ่มต้นของการเดินทางบนชายหาดที่อบอุ่นและสงบ เสียงขอความช่วยเหลือจากอีกฝั่ง จดหมายที่ถูกคลื่นพัดมา และคนแปลกหน้า บรรยากาศที่สวยงามก่อนความผิดปกติจะค่อย ๆ เผยตัว',
+          tags: ['เสียงขอความช่วยเหลือ', 'จดหมายที่เปียกน้ำ', 'คนแปลกหน้า', 'BGM: chapter1.mp3'],
+          memChapter: 'MEMORY 2 / 12 · CHAPTER 1',
+          memTitle: 'จดหมายที่เปียกน้ำ',
+          memPrompt: 'ข้างขวดแก้วมีจดหมายฉบับหนึ่ง หมึกบางส่วนเลือนหาย แต่ยังอ่านได้ว่า “ถ้าคุณกลับมา อย่าลืมว่าฉันรออยู่ตรงนี้” ไม่มีชื่อผู้ส่ง',
+          choices: [
+            { letter: 'A', text: 'เปิดอ่านทุกบรรทัด แม้กระดาษจะขาด', trait: 'Curiosity + Honesty' },
+            { letter: 'B', text: 'เก็บจดหมายไว้ เผื่อมีเบาะแสภายหลัง', trait: 'Rationality + Care' },
+            { letter: 'C', text: 'วางมันกลับที่เดิม เหมือนมันไม่ใช่ของเรา', trait: 'Empathy + Trust' },
+            { letter: 'D', text: 'ฉีกส่วนที่อ่านไม่ออกทิ้ง', trait: 'Independence + Courage' }
+          ]
+        },
+        en: {
+          title: 'The Shore of Memories',
+          desc: 'Your journey begins on a calm, sunlit beach. A distant cry for help, a letter washed ashore, and a mysterious stranger set a peaceful mood before subtle anomalies appear.',
+          tags: ['Cry for Help', 'Wet Letter', 'The Stranger', 'BGM: chapter1.mp3'],
+          memChapter: 'MEMORY 2 / 12 · CHAPTER 1',
+          memTitle: 'The Wet Letter',
+          memPrompt: 'Beside a glass bottle lies a damp letter. Parts of the ink have faded, yet one line remains clear: “If you return, do not forget I am waiting here.” No sender is signed.',
+          choices: [
+            { letter: 'A', text: 'Read every single line, even where the paper is torn', trait: 'Curiosity + Honesty' },
+            { letter: 'B', text: 'Keep the letter safe in case it holds a clue later', trait: 'Rationality + Care' },
+            { letter: 'C', text: 'Place it back where it was, as if it belongs to someone else', trait: 'Empathy + Trust' },
+            { letter: 'D', text: 'Tear away the unreadable edges and move on', trait: 'Independence + Courage' }
+          ]
+        }
       },
       whispers: {
         bg: 'story%20design/Chapter%202.jpeg',
         bgm: 'sound/chapter2.mp3',
         portrait: 'npc%20dialog%20ui/5.1.png',
         kicker: 'CHAPTER 02 · THE WHISPERS · 4 EVENTS',
-        title: 'เสียงกระซิบในผืนป่า',
-        desc: 'ก้าวเข้าสู่ป่าใบไม้เปลี่ยนสีที่เงียบสงัดและเริ่มตึงเครียด พบกระดิ่งเก่าที่ทางแยก ตุ๊กตาใต้โคนไม้ กระท่อมที่ล็อก และกระจกสะท้อนความทรงจำที่เริ่มตั้งคำถามกับตัวตนของคุณ',
-        tags: ['ทางแยก & กระดิ่งเก่า', 'ตุ๊กตา', 'กระท่อมที่ล็อก', 'กระจก', 'BGM: chapter2.mp3'],
-        memChapter: 'MEMORY 5 / 12 · CHAPTER 2',
-        memTitle: 'ตุ๊กตาใต้รากไม้',
-        memPrompt: 'ท่ามกลางป่าฤดูใบไม้ร่วง คุณพบตุ๊กตาผ้าเก่าที่ถูกวางพิงรากไม้ใหญ่ราวกับมีใครตั้งใจทิ้งไว้ให้คุณเห็น',
-        choices: [
-          { letter: 'A', text: 'หยิบขึ้นมาสำรวจรอยเย็บและป้ายชื่ออย่างละเอียด', trait: 'Curiosity + Rationality' },
-          { letter: 'B', text: 'จัดวางมันให้อยู่ในที่ปลอดภัยจากลมและฝน', trait: 'Care + Empathy' },
-          { letter: 'C', text: 'เก็บติดตัวไปด้วย เผื่อมีเจ้าของกำลังตามหา', trait: 'Trust + Care' },
-          { letter: 'D', text: 'เดินผ่านไปเงียบ ๆ โดยไม่แตะต้อง', trait: 'Independence + Honesty' }
-        ]
+        th: {
+          title: 'เสียงกระซิบในผืนป่า',
+          desc: 'ก้าวเข้าสู่ป่าใบไม้เปลี่ยนสีที่เงียบสงัดและเริ่มตึงเครียด พบกระดิ่งเก่าที่ทางแยก ตุ๊กตาใต้โคนไม้ กระท่อมที่ล็อก และกระจกสะท้อนความทรงจำที่เริ่มตั้งคำถามกับตัวตนของคุณ',
+          tags: ['ทางแยก & กระดิ่งเก่า', 'ตุ๊กตา', 'กระท่อมที่ล็อก', 'กระจก', 'BGM: chapter2.mp3'],
+          memChapter: 'MEMORY 5 / 12 · CHAPTER 2',
+          memTitle: 'ตุ๊กตาใต้รากไม้',
+          memPrompt: 'ท่ามกลางป่าฤดูใบไม้ร่วง คุณพบตุ๊กตาผ้าเก่าที่ถูกวางพิงรากไม้ใหญ่ราวกับมีใครตั้งใจทิ้งไว้ให้คุณเห็น',
+          choices: [
+            { letter: 'A', text: 'หยิบขึ้นมาสำรวจรอยเย็บและป้ายชื่ออย่างละเอียด', trait: 'Curiosity + Rationality' },
+            { letter: 'B', text: 'จัดวางมันให้อยู่ในที่ปลอดภัยจากลมและฝน', trait: 'Care + Empathy' },
+            { letter: 'C', text: 'เก็บติดตัวไปด้วย เผื่อมีเจ้าของกำลังตามหา', trait: 'Trust + Care' },
+            { letter: 'D', text: 'เดินผ่านไปเงียบ ๆ โดยไม่แตะต้อง', trait: 'Independence + Honesty' }
+          ]
+        },
+        en: {
+          title: 'Whispers in the Woods',
+          desc: 'Step into a quiet, crimson-and-gold autumn forest where tension slowly rises. Discover an old bell at the crossroads, a stitched doll, a locked cabin, and a mirror questioning who you are.',
+          tags: ['Crossroads & Old Bell', 'Stitched Doll', 'Locked Cabin', 'Mirror', 'BGM: chapter2.mp3'],
+          memChapter: 'MEMORY 5 / 12 · CHAPTER 2',
+          memTitle: 'The Doll Beneath the Roots',
+          memPrompt: 'Deep in the autumn woods, you discover a worn cloth doll resting against ancient tree roots, placed as though someone wanted you to find it.',
+          choices: [
+            { letter: 'A', text: 'Inspect its stitches and faded tag closely', trait: 'Curiosity + Rationality' },
+            { letter: 'B', text: 'Tuck it into a sheltered hollow safe from wind and rain', trait: 'Care + Empathy' },
+            { letter: 'C', text: 'Carry it with you in case its owner is still searching', trait: 'Trust + Care' },
+            { letter: 'D', text: 'Walk past quietly without disturbing it', trait: 'Independence + Honesty' }
+          ]
+        }
       },
       truth: {
         bg: 'story%20design/Chapter%203.jpeg',
         bgm: 'sound/chapter3.mp3',
         portrait: 'npc%20dialog%20ui/8.1.png',
         kicker: 'CHAPTER 03 · THE TRUTH · 3 EVENTS',
-        title: 'ความจริงในซากปรักหักพัง',
-        desc: 'โทนสีฟ้าในตอนกลางคืนอันหม่นหมอง เสียงบันทึกเทปที่ถูกทิ้งไว้ ประตูใต้ดิน และความทรงจำวัยเด็กที่เชื่อมโยงกับทุกการตัดสินใจที่ผ่านมา',
-        tags: ['เครื่องเล่นเทป', 'ประตูใต้ดิน', 'ความทรงจำวัยเด็ก', 'BGM: chapter3.mp3'],
-        memChapter: 'MEMORY 8 / 12 · CHAPTER 3',
-        memTitle: 'เสียงบันทึกในซากปรักหักพัง',
-        memPrompt: 'แสงจันทร์ส่องลงบนเครื่องเล่นเทปเก่าและตลับเทปสองม้วนที่วางอยู่บนโต๊ะไม้กลางซากวิหารร้าง',
-        choices: [
-          { letter: 'A', text: 'กดเล่นเทปฟังทั้งหมดจนจบ แม้เสียงจะขาดหาย', trait: 'Curiosity + Courage' },
-          { letter: 'B', text: 'ตรวจดูรอบบริเวณก่อนตัดสินใจเปิดฟัง', trait: 'Rationality + Independence' },
-          { letter: 'C', text: 'เก็บตลับเทปไว้อย่างระมัดระวังราวกับของสำคัญ', trait: 'Care + Empathy' },
-          { letter: 'D', text: 'เผชิญหน้ากับความจริงที่เสียงบันทึกกำลังบอก', trait: 'Honesty + Courage' }
-        ]
+        th: {
+          title: 'ความจริงในซากปรักหักพัง',
+          desc: 'โทนสีฟ้าในตอนกลางคืนอันหม่นหมอง เสียงบันทึกเทปที่ถูกทิ้งไว้ ประตูใต้ดิน และความทรงจำวัยเด็กที่เชื่อมโยงกับทุกการตัดสินใจที่ผ่านมา',
+          tags: ['เครื่องเล่นเทป', 'ประตูใต้ดิน', 'ความทรงจำวัยเด็ก', 'BGM: chapter3.mp3'],
+          memChapter: 'MEMORY 8 / 12 · CHAPTER 3',
+          memTitle: 'เสียงบันทึกในซากปรักหักพัง',
+          memPrompt: 'แสงจันทร์ส่องลงบนเครื่องเล่นเทปเก่าและตลับเทปสองม้วนที่วางอยู่บนโต๊ะไม้กลางซากวิหารร้าง',
+          choices: [
+            { letter: 'A', text: 'กดเล่นเทปฟังทั้งหมดจนจบ แม้เสียงจะขาดหาย', trait: 'Curiosity + Courage' },
+            { letter: 'B', text: 'ตรวจดูรอบบริเวณก่อนตัดสินใจเปิดฟัง', trait: 'Rationality + Independence' },
+            { letter: 'C', text: 'เก็บตลับเทปไว้อย่างระมัดระวังราวกับของสำคัญ', trait: 'Care + Empathy' },
+            { letter: 'D', text: 'เผชิญหน้ากับความจริงที่เสียงบันทึกกำลังบอก', trait: 'Honesty + Courage' }
+          ]
+        },
+        en: {
+          title: 'Truth in the Ruins',
+          desc: 'Bathed in melancholic night blue, ancient stone ruins hold an abandoned cassette recorder, an underground trapdoor, and a childhood memory tied to every choice you made.',
+          tags: ['Cassette Recorder', 'Underground Door', 'Childhood Memory', 'BGM: chapter3.mp3'],
+          memChapter: 'MEMORY 8 / 12 · CHAPTER 3',
+          memTitle: 'Recording in the Ruins',
+          memPrompt: 'Moonlight falls across an old cassette player and two tapes resting on a weathered wooden table inside the ruined sanctuary.',
+          choices: [
+            { letter: 'A', text: 'Play the tape all the way through despite the static', trait: 'Curiosity + Courage' },
+            { letter: 'B', text: 'Survey the surroundings carefully before pressing play', trait: 'Rationality + Independence' },
+            { letter: 'C', text: 'Handle and store the tapes carefully as something precious', trait: 'Care + Empathy' },
+            { letter: 'D', text: 'Face whatever truth the recorded voice reveals', trait: 'Honesty + Courage' }
+          ]
+        }
       },
       choice: {
         bg: 'story%20design/Chapter%204.jpeg',
         bgm: 'sound/chapter4.mp3',
         portrait: 'npc%20dialog%20ui/11.1.png',
         kicker: 'CHAPTER 04 · THE LAST CHOICE · 2 EVENTS',
-        title: 'การเลือกครั้งสุดท้ายที่ประภาคาร',
-        desc: 'โทนสีม่วงเข้มลึกลับ ชวนค้นหา และเต็มไปด้วยปริศนา เดินทางถึงประภาคาร พบผู้เฝ้าประภาคาร และการตัดสินใจครั้งสุดท้ายก่อนเปิดเผย 1 ใน 7 Ending',
-        tags: ['ผู้เฝ้าประภาคาร', 'หีบความทรงจำ', '7 Endings', 'BGM: chapter4.mp3'],
-        memChapter: 'MEMORY 11 / 12 · CHAPTER 4',
-        memTitle: 'ผู้เฝ้าประภาคาร',
-        memPrompt: 'ชายผู้ถือตะเกียงยืนรอคุณอยู่หน้าประภาคาร ท่ามกลางท้องฟ้าสีม่วงเข้ม ไม่มีคำตอบที่ถูกหรือผิด มีเพียงตัวตนที่คุณเลือกจะเป็น',
-        choices: [
-          { letter: 'A', text: 'จุดไฟประภาคารเพื่อนำทางคนอื่นต่อไป', trait: 'Care + Empathy' },
-          { letter: 'B', text: 'เปิดเผยความจริงทั้งหมดของเกาะนี้', trait: 'Curiosity + Honesty' },
-          { letter: 'C', text: 'ออกเดินทางต่อโดยไม่หันหลังกลับ', trait: 'Independence + Courage' },
-          { letter: 'D', text: 'ปล่อยให้ความทรงจำคงอยู่อย่างเงียบสงบ', trait: 'Trust + Rationality' }
-        ]
+        th: {
+          title: 'การเลือกครั้งสุดท้ายที่ประภาคาร',
+          desc: 'โทนสีม่วงเข้มลึกลับ ชวนค้นหา และเต็มไปด้วยปริศนา เดินทางถึงประภาคาร พบผู้เฝ้าประภาคาร และการตัดสินใจครั้งสุดท้ายก่อนเปิดเผย 1 ใน 7 Ending',
+          tags: ['ผู้เฝ้าประภาคาร', 'หีบความทรงจำ', '7 Endings', 'BGM: chapter4.mp3'],
+          memChapter: 'MEMORY 11 / 12 · CHAPTER 4',
+          memTitle: 'ผู้เฝ้าประภาคาร',
+          memPrompt: 'ชายผู้ถือตะเกียงยืนรอคุณอยู่หน้าประภาคาร ท่ามกลางท้องฟ้าสีม่วงเข้ม ไม่มีคำตอบที่ถูกหรือผิด มีเพียงตัวตนที่คุณเลือกจะเป็น',
+          choices: [
+            { letter: 'A', text: 'จุดไฟประภาคารเพื่อนำทางคนอื่นต่อไป', trait: 'Care + Empathy' },
+            { letter: 'B', text: 'เปิดเผยความจริงทั้งหมดของเกาะนี้', trait: 'Curiosity + Honesty' },
+            { letter: 'C', text: 'ออกเดินทางต่อโดยไม่หันหลังกลับ', trait: 'Independence + Courage' },
+            { letter: 'D', text: 'ปล่อยให้ความทรงจำคงอยู่อย่างเงียบสงบ', trait: 'Trust + Rationality' }
+          ]
+        },
+        en: {
+          title: 'The Last Choice at the Lighthouse',
+          desc: 'Under an enigmatic deep violet sky, you reach the lighthouse at the edge of the island. Meet the Lighthouse Keeper and make your final choice before revealing 1 of 7 Endings.',
+          tags: ['Lighthouse Keeper', 'Memory Chest', '7 Endings', 'BGM: chapter4.mp3'],
+          memChapter: 'MEMORY 11 / 12 · CHAPTER 4',
+          memTitle: 'The Lighthouse Keeper',
+          memPrompt: 'A lantern-bearing keeper awaits you before the lighthouse beneath a violet sky. There is no right or wrong answer, only who you choose to be.',
+          choices: [
+            { letter: 'A', text: 'Light the beacon to guide others safely home', trait: 'Care + Empathy' },
+            { letter: 'B', text: 'Uncover and reveal the entire truth of the island', trait: 'Curiosity + Honesty' },
+            { letter: 'C', text: 'Set sail forward without looking back', trait: 'Independence + Courage' },
+            { letter: 'D', text: 'Let the memories rest in quiet peace', trait: 'Trust + Rationality' }
+          ]
+        }
       }
     };
 
@@ -2689,17 +3080,18 @@
     function toggleChapterBgm() {
       const btn = document.getElementById('bgmBtn');
       const label = document.getElementById('bgmLabel');
+      const dict = i18n[siteLang];
       if (isBgmPlaying) {
         bgmAudio.pause();
         isBgmPlaying = false;
         btn.classList.remove('playing');
-        label.textContent = 'Preview Chapter BGM';
+        label.textContent = dict.bgmPreview;
       } else {
         bgmAudio.src = ASSET_BASE + chapterStages[currentChapterKey].bgm;
         bgmAudio.play().then(() => {
           isBgmPlaying = true;
           btn.classList.add('playing');
-          label.textContent = 'Playing · Pause BGM';
+          label.textContent = dict.bgmPlaying;
         }).catch(() => {
           label.textContent = 'Audio unavailable';
         });
@@ -2709,6 +3101,7 @@
     function setStageChapter(key, btn) {
       const data = chapterStages[key];
       if (!data) return;
+      const loc = data[siteLang];
       currentChapterKey = key;
 
       if (btn) {
@@ -2720,21 +3113,21 @@
       visual.style.backgroundImage = `url('${ASSET_BASE + data.bg}')`;
 
       document.getElementById('stageKicker').textContent = data.kicker;
-      document.getElementById('stageTitle').textContent = data.title;
-      document.getElementById('stageDesc').textContent = data.desc;
-      document.getElementById('stageTags').innerHTML = data.tags
+      document.getElementById('stageTitle').textContent = loc.title;
+      document.getElementById('stageDesc').textContent = loc.desc;
+      document.getElementById('stageTags').innerHTML = loc.tags
         .map(t => `<span class="stage-tag">${t}</span>`).join('');
 
       document.getElementById('memThumb').src = ASSET_BASE + data.portrait;
-      document.getElementById('memChapterLbl').textContent = data.memChapter;
-      document.getElementById('memTitle').textContent = data.memTitle;
-      document.getElementById('memPrompt').textContent = data.memPrompt;
-      document.getElementById('memChoices').innerHTML = data.choices.map(c => `
+      document.getElementById('memChapterLbl').textContent = loc.memChapter;
+      document.getElementById('memTitle').textContent = loc.memTitle;
+      document.getElementById('memPrompt').textContent = loc.memPrompt;
+      document.getElementById('memChoices').innerHTML = loc.choices.map(c => `
         <button class="memory-choice-btn" onclick="selectMemoryChoice(this, '${c.trait}')">
           <span class="choice-letter">${c.letter}</span> ${c.text}
         </button>
       `).join('');
-      document.getElementById('memFeedback').textContent = 'ลองเลือกคำตอบเพื่อดูว่าเกมบันทึกบุคลิกภาพไว้เบื้องหลังอย่างไร';
+      document.getElementById('memFeedback').textContent = i18n[siteLang].memPromptHint;
 
       if (isBgmPlaying) {
         bgmAudio.src = ASSET_BASE + data.bgm;
@@ -2745,13 +3138,10 @@
     function selectMemoryChoice(btn, traitHint) {
       btn.parentElement.querySelectorAll('.memory-choice-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      document.getElementById('memFeedback').textContent = `✦ บันทึกความทรงจำแล้ว (ซ่อนคะแนนแฝงเบื้องหลัง: ${traitHint})`;
+      document.getElementById('memFeedback').textContent = `${i18n[siteLang].memSavedPrefix}${traitHint})`;
     }
 
-    // Initialize Hero Stage with Chapter 1 real assets
-    setStageChapter('shore', null);
-
-    // 4. Traveler Character Select Showcase
+    // 5. Traveler Character Select Showcase
     let selectedTraveler = 'female';
     let showSheet = false;
 
@@ -2759,6 +3149,7 @@
       const stage = document.getElementById('travelerStage');
       const fig = document.getElementById('travelerFigureImg');
       const sheet = document.getElementById('travelerSheetImg');
+      const dict = i18n[siteLang];
 
       stage.style.backgroundImage = `url('${ASSET_BASE}characterselect/character-select-bg.jpeg')`;
       fig.src = ASSET_BASE + (selectedTraveler === 'female' ? 'characterselect/femaleselect.png' : 'characterselect/maleselect.png');
@@ -2769,7 +3160,7 @@
 
       document.getElementById('btnCharFemale').classList.toggle('accent', selectedTraveler === 'female');
       document.getElementById('btnCharMale').classList.toggle('accent', selectedTraveler === 'male');
-      document.getElementById('btnCharSheet').textContent = showSheet ? 'กลับดูตัวละครในฉาก' : 'ดู 3D Model Sheet';
+      document.getElementById('btnCharSheet').textContent = showSheet ? dict.btnSheetClose : dict.btnSheetOpen;
     }
 
     function selectTraveler(gender) {
@@ -2782,68 +3173,80 @@
       renderTraveler();
     }
 
-    renderTraveler();
-
-    // 5. Chapter Linear Map Expand Toggle
+    // 6. Chapter Linear Map Expand Toggle
     function toggleChapterMap(btn) {
       const item = btn.closest('.chapter-item');
       item.classList.toggle('expanded');
     }
 
-    // 6. Interactive 7 Endings Explorer (Real Ending Art + Real TH/EN Result Cards)
+    // 7. Interactive 7 Endings Explorer (Real Ending Art + Real TH/EN Result Cards)
     const endingsData = [
       {
         title: 'THE LIGHTHOUSE KEEPER',
-        thai: 'ผู้เฝ้าประภาคาร · The Guiding Soul',
-        desc: 'คุณเป็นคนที่พยายามนำทางให้ผู้อื่น แม้บางครั้งจะลืมดูแลตัวเอง',
+        sub_th: 'ผู้เฝ้าประภาคาร · The Guiding Soul',
+        sub_en: 'Keeper of the Light · The Guiding Soul',
+        desc_th: 'คุณเป็นคนที่พยายามนำทางให้ผู้อื่น แม้บางครั้งจะลืมดูแลตัวเอง',
+        desc_en: 'You strive to guide and illuminate the path for others, even when you sometimes forget to care for yourself.',
         traits: 'Signature Traits: Empathy · Care · Trust',
         art: 'ending/1.1keeper.jpeg',
         cardFile: 'result-1-keeper.png'
       },
       {
         title: 'THE TRUTH SEEKER',
-        thai: 'ผู้ค้นหาความจริง · The Curious Soul',
-        desc: 'คุณไม่หยุดตั้งคำถาม แม้ความจริงบางอย่างอาจไม่ใช่สิ่งที่อยากพบ “You would rather face an uncomfortable truth than live with a comfortable lie.”',
+        sub_th: 'ผู้ค้นหาความจริง · The Curious Soul',
+        sub_en: 'Seeker of the Unseen · The Curious Soul',
+        desc_th: 'คุณไม่หยุดตั้งคำถาม แม้ความจริงบางอย่างอาจไม่ใช่สิ่งที่อยากพบ “You would rather face an uncomfortable truth than live with a comfortable lie.”',
+        desc_en: 'You never stop questioning, even when the answers are difficult. “You would rather face an uncomfortable truth than live with a comfortable lie.”',
         traits: 'Signature Traits: Curiosity · Rationality · Honesty',
         art: 'ending/2.1truth.jpeg',
         cardFile: 'result-2-truth.png'
       },
       {
         title: 'THE ENDLESS VOYAGER',
-        thai: 'นักเดินทางไร้จุดหมาย · The Free Soul',
-        desc: 'คุณไม่ชอบให้ใครกำหนดเส้นทางชีวิต และพร้อมเดินไปในทางที่ตัวเองเลือก',
+        sub_th: 'นักเดินทางไร้จุดหมาย · The Free Soul',
+        sub_en: 'Traveler Without an End · The Free Soul',
+        desc_th: 'คุณไม่ชอบให้ใครกำหนดเส้นทางชีวิต และพร้อมเดินไปในทางที่ตัวเองเลือก',
+        desc_en: 'You value freedom and charting your own course, ready to step forward on the path you choose for yourself.',
         traits: 'Signature Traits: Independence · Courage · Curiosity',
         art: 'ending/3.1voyager.jpeg',
         cardFile: 'result-3-voyager.png'
       },
       {
         title: 'THE FORGOTTEN SHADOW',
-        thai: 'เงาที่ถูกลืม · The Hidden Soul',
-        desc: 'คุณเลือกเก็บหลายสิ่งไว้กับตัว และอาจมีเรื่องราวที่ยังไม่พร้อมเผชิญหน้า',
+        sub_th: 'เงาที่ถูกลืม · The Hidden Soul',
+        sub_en: 'Shadow Hidden in Reserve · The Hidden Soul',
+        desc_th: 'คุณเลือกเก็บหลายสิ่งไว้กับตัว และอาจมีเรื่องราวที่ยังไม่พร้อมเผชิญหน้า',
+        desc_en: 'You keep certain feelings deeper than others can see, carefully guarding what lies within until you are ready to face it.',
         traits: 'Signature Traits: Independence · Rationality · Courage',
         art: 'ending/4.1shadow.jpeg',
         cardFile: 'result-4-shadow.png'
       },
       {
         title: 'THE LAST GUARDIAN',
-        thai: 'ผู้พิทักษ์คนสุดท้าย · The Caring Soul',
-        desc: 'คุณให้ความสำคัญกับคนอื่นและสิ่งที่รัก แม้ต้องแลกกับบางอย่างของตัวเอง',
+        sub_th: 'ผู้พิทักษ์คนสุดท้าย · The Caring Soul',
+        sub_en: 'Guardian of What Remains · The Caring Soul',
+        desc_th: 'คุณให้ความสำคัญกับคนอื่นและสิ่งที่รัก แม้ต้องแลกกับบางอย่างของตัวเอง',
+        desc_en: 'You treasure bonds, memories, and the people you love, willingly protecting what matters even at personal cost.',
         traits: 'Signature Traits: Trust · Care · Empathy',
         art: 'ending/5.1guardian.jpeg',
         cardFile: 'result-5-guardian.png'
       },
       {
         title: 'THE QUIET WANDERER',
-        thai: 'ผู้พเนจรในความเงียบงัน · Wanderer of the Quiet',
-        desc: 'คุณชอบสังเกตและใช้เวลากับความคิดของตัวเอง มีเหตุผลในเส้นทางที่เลือกเสมอ แม้ไม่ได้อธิบายให้ใครฟัง',
+        sub_th: 'ผู้พเนจรในความเงียบงัน · Wanderer of the Quiet',
+        sub_en: 'Observer in Silence · Wanderer of the Quiet',
+        desc_th: 'คุณชอบสังเกตและใช้เวลากับความคิดของตัวเอง มีเหตุผลในเส้นทางที่เลือกเสมอ แม้ไม่ได้อธิบายให้ใครฟัง',
+        desc_en: 'You prefer to observe and reflect in your own time, always holding a quiet reason behind the path you choose.',
         traits: 'Signature Traits: Rationality · Independence · Honesty',
         art: 'ending/6.1wanderer.jpeg',
         cardFile: 'result-6-wanderer.png'
       },
       {
         title: 'THE UNWRITTEN SELF',
-        thai: 'เรื่องราวที่ยังไม่ถูกนิยาม · A Story Yet to Be Defined',
-        desc: 'คำตอบของคุณไม่ได้เอนเอียงไปด้านเดียว คุณปรับตัวตามสถานการณ์และเปิดรับความเป็นไปได้ใหม่ ๆ เสมอ',
+        sub_th: 'เรื่องราวที่ยังไม่ถูกนิยาม · A Story Yet to Be Defined',
+        sub_en: 'Open Horizon · A Story Yet to Be Defined',
+        desc_th: 'คำตอบของคุณไม่ได้เอนเอียงไปด้านเดียว คุณปรับตัวตามสถานการณ์และเปิดรับความเป็นไปได้ใหม่ ๆ เสมอ',
+        desc_en: 'Your choices refuse to lean to a single mold. You adapt fluidly to every situation and stay open to new possibilities.',
         traits: 'Signature Traits: Curiosity · Empathy · Courage',
         art: 'ending/7.1awakener.jpeg',
         cardFile: 'result-7-awakener.png'
@@ -2857,8 +3260,8 @@
       const item = endingsData[currentEndingIdx];
       document.getElementById('endingArtImg').src = ASSET_BASE + item.art;
       document.getElementById('rcTitle').textContent = item.title;
-      document.getElementById('rcThai').textContent = item.thai;
-      document.getElementById('rcDesc').textContent = item.desc;
+      document.getElementById('rcThai').textContent = siteLang === 'th' ? item.sub_th : item.sub_en;
+      document.getElementById('rcDesc').textContent = siteLang === 'th' ? item.desc_th : item.desc_en;
       document.getElementById('rcTraits').textContent = item.traits;
 
       const folder = resultCardLang === 'th' ? 'result/' : 'result/result%20eng%20version/';
@@ -2880,7 +3283,43 @@
       renderEnding();
     }
 
-    renderEnding();
+    // 8. Global Site Language Switcher (Default: Thai 'th')
+    function setSiteLang(lang) {
+      if (lang !== 'th' && lang !== 'en') lang = 'th';
+      siteLang = lang;
+      document.documentElement.lang = lang;
+      document.title = i18n[lang].docTitle;
+
+      document.getElementById('siteLangTh').classList.toggle('active', lang === 'th');
+      document.getElementById('siteLangEn').classList.toggle('active', lang === 'en');
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.placeholder = dict[key];
+      });
+
+      const bgmLabel = document.getElementById('bgmLabel');
+      if (bgmLabel) bgmLabel.textContent = isBgmPlaying ? dict.bgmPlaying : dict.bgmPreview;
+
+      setStageChapter(currentChapterKey, null);
+      renderTraveler();
+      setResultLang(lang);
+
+      try { localStorage.setItem('fi_site_lang', lang); } catch (e) {}
+    }
+
+    // Initialize default language (Thai by default)
+    let initialLang = 'th';
+    try {
+      const savedLang = localStorage.getItem('fi_site_lang');
+      if (savedLang === 'en' || savedLang === 'th') initialLang = savedLang;
+    } catch (e) {}
+    setSiteLang(initialLang);
 
     // 7. Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
