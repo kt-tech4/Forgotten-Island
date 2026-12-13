@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forgotten Island — เกาะแห่งความทรงจำ</title>
+  <title>Forgotten Island : เกาะแห่งความทรงจำ</title>
 
   <!-- Editorial & Thai Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1294,7 +1294,7 @@
     }
 
     .evo-body li::before {
-      content: '— ';
+      content: '• ';
       color: var(--accent);
       font-weight: 700;
     }
@@ -1550,8 +1550,69 @@
       font-size: 1.04rem;
     }
 
+    .challenge-banner {
+      margin-top: 32px;
+      padding: clamp(24px, 3.5vw, 38px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .challenge-banner h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .challenge-banner p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .workflow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .workflow-step .step-num {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .workflow-step strong {
+      display: block;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .workflow-step span {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
     .roadmap-card li::before {
-      content: '— ';
+      content: '• ';
       color: var(--accent);
       font-weight: 700;
     }
@@ -1694,7 +1755,7 @@
           <div>
             <div class="hero-thai-title">เกาะแห่งความทรงจำ</div>
             <p class="hero-hook">
-              คุณคิดว่ากำลังสำรวจเกาะ แต่บางทีเกาะแห่งนี้อาจกำลังสำรวจตัวคุณอยู่ — เกมผจญภัย 3 มิติเชิงจิตวิทยาที่ทุกการเลือกทิ้งร่องรอย และทุกความทรงจำเผยตัวตนที่ซ่อนอยู่
+              คุณคิดว่ากำลังสำรวจเกาะ แต่บางทีเกาะแห่งนี้อาจกำลังสำรวจตัวคุณอยู่ เกมผจญภัย 3 มิติเชิงจิตวิทยาที่ทุกการเลือกทิ้งร่องรอย และทุกความทรงจำเผยตัวตนที่ซ่อนอยู่
             </p>
             <div class="hero-tagline-en">
               “Every choice leaves a trace. Every ending reveals a different you.”
@@ -1729,7 +1790,7 @@
               <div class="stage-kicker" id="stageKicker">CHAPTER 01 · THE SHORE · 3 EVENTS</div>
               <h2 class="stage-title" id="stageTitle">ชายหาดแห่งความทรงจำ</h2>
               <p class="stage-desc" id="stageDesc">
-                จุดเริ่มต้นของการเดินทางบนชายหาดที่อบอุ่นและสงบ เสียงขอความช่วยเหลือจากอีกฝั่ง จดหมายที่ถูกคลื่นพัดมา และคนแปลกหน้า — บรรยากาศที่สวยงามก่อนความผิดปกติจะค่อย ๆ เผยตัว
+                จุดเริ่มต้นของการเดินทางบนชายหาดที่อบอุ่นและสงบ เสียงขอความช่วยเหลือจากอีกฝั่ง จดหมายที่ถูกคลื่นพัดมา และคนแปลกหน้า บรรยากาศที่สวยงามก่อนความผิดปกติจะค่อย ๆ เผยตัว
               </p>
               <div class="stage-tags" id="stageTags">
                 <span class="stage-tag">เสียงขอความช่วยเหลือ</span>
@@ -1817,10 +1878,10 @@
             <div class="section-eyebrow">01 / CORE CONCEPT &amp; DISTINCTIVE</div>
             <h2 class="section-title">Quiz ที่ผู้เล่นไม่รู้ตัวว่ากำลังทำ</h2>
             <p class="section-lead">
-              ผู้เล่นตื่นขึ้นบนเกาะลึกลับโดยจำตัวเองไม่ได้ เดินสำรวจโลก 3 มิติแบบ Third-Person พบ NPC และเหตุการณ์ที่บีบให้ต้องตัดสินใจโดยไม่มีคำตอบที่ถูกหรือผิด
+              จุดเริ่มต้นคือความตั้งใจอยากสร้างเกมผจญภัยและสำรวจที่แฝงจิตวิทยาแนว Quiz เอาไว้ แทนที่จะเป็นหน้า UI ให้กดเลือกคำตอบแล้วโหลดคำถามใหม่ไปเรื่อย ๆ เราอยากลองเปลี่ยนให้เป็นโลก 3 มิติ ที่พาผู้เล่นลงไปเดินสำรวจสถานที่จริงและ Interact กับสิ่งของหรือผู้คนในฉากด้วยตัวเอง เพื่อสร้างความอินเสมือนการสวมบทบาท
             </p>
             <p class="section-lead" style="margin-top: 16px;">
-              รองรับทั้งภาษาไทยและอังกฤษ (TH / EN) มีฉากเล่าเรื่อง Cinematic Story Screens, เข็มทิศนำทางพร้อมลูกศรชี้เป้าหมาย, สมุดบันทึกความทรงจำ และระบบบันทึกเกมอัตโนมัติ
+              เราเลือกแนวเกมจิตวิทยาเพราะเล่นเข้าใจง่าย ใช้เวลาไม่นาน และยังได้ลูกเล่น (Trick) ให้ผู้เล่นเข้าใจว่ากำลังเล่นเกมสำรวจหรือผจญภัย ก่อนจะมาเฉลยตอนท้ายพร้อมผลลัพธ์ ซึ่งสุดท้ายการออกสำรวจเกาะทั้งหมดก็คือการได้สำรวจตัวตนของตัวเองว่าเป็นคนแบบไหนในท้ายเกม
             </p>
           </div>
 
@@ -1858,7 +1919,7 @@
               <div class="section-eyebrow">BEFORE THE JOURNEY BEGINS</div>
               <h3 class="section-title" style="font-size: clamp(1.8rem, 3.2vw, 2.6rem);">เลือกตัวตนของคุณ</h3>
               <p class="section-lead" style="font-size: 1.08rem;">
-                เลือกผู้เดินทางที่คุณต้องการให้เป็นตัวแทนของคุณบนเกาะแห่งนี้ — พร้อมออกแบบ 3D Model Turnaround Sheet สไตล์ Low-Poly ครบทุกมุมมองและสีหน้า
+                เลือกผู้เดินทางที่คุณต้องการให้เป็นตัวแทนของคุณบนเกาะแห่งนี้ พร้อมออกแบบ 3D Model Turnaround Sheet สไตล์ Low-Poly ครบทุกมุมมองและสีหน้า
               </p>
 
               <div class="traveler-toggle-group">
@@ -2018,14 +2079,14 @@
               <div class="art-frame light-canvas">
                 <img data-asset="chapter%20design/item%201-2.jpeg" alt="Memory Items Chapter 1-2">
                 <div class="art-frame-caption">
-                  <strong>Memory Items · Chapter 01–02</strong>
+                  <strong>Memory Items · Chapter 01 - 02</strong>
                   <span>ขวดจดหมาย, กระดิ่ง, ตุ๊กตา, กุญแจ และกระจก</span>
                 </div>
               </div>
               <div class="art-frame light-canvas">
                 <img data-asset="chapter%20design/item%203-4.jpeg" alt="Memory Items Chapter 3-4">
                 <div class="art-frame-caption">
-                  <strong>Memory Items · Chapter 03–04</strong>
+                  <strong>Memory Items · Chapter 03 - 04</strong>
                   <span>เครื่องเล่นเทป, ประตูใต้ดิน, หีบความทรงจำ และภาพถ่าย</span>
                 </div>
               </div>
@@ -2297,6 +2358,38 @@
           </p>
         </div>
 
+        <!-- Core Challenge: 100% Free AI Workflow -->
+        <div class="challenge-banner reveal">
+          <div class="section-eyebrow" style="margin-bottom:8px;">MAIN CHALLENGE · 100% FREE AI TIER</div>
+          <h3>สร้างเกมทั้งเกมภายใต้ Free Token และ Free Credit โดยไม่มีการ Subscribe</h3>
+          <p>
+            โจทย์ท้าทายหลักของทีมคือการพัฒนาเกมทั้งหมดด้วย AI ฟรีเท่านั้น ไม่มีการจ่ายเงินหรือสมัครแพ็กเกจ โดยทีมเป็นผู้วางโครงสร้าง ระบบ และ Flow การเล่นเองทั้งหมด พร้อมพิมพ์แก้ไขโค้ดด้วยตัวเองในส่วนที่ทำได้เพื่อประหยัด Credit และ Token ฟรีของ AI
+          </p>
+
+          <div class="workflow-grid">
+            <div class="workflow-step">
+              <div class="step-num">STEP 01 · CONCEPT &amp; FEASIBILITY</div>
+              <strong>ChatGPT &amp; Google AI Mode</strong>
+              <span>ทดลองในช่วงต้นว่าคอนเซปต์เกม 3 มิติเชิงจิตวิทยาสามารถนำมาสร้างและ Implement บนเว็บได้จริงหรือไม่</span>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">STEP 02 · CONCEPT ART &amp; NARRATIVE</div>
+              <strong>Gemini</strong>
+              <span>ต่อยอดงาน Concept และสร้าง AI Visual ควบคู่กับการขัดเกลาเนื้อเรื่องและบรรยากาศของแต่ละบท</span>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">STEP 03 · 3D MODELS &amp; AUDIO</div>
+              <strong>AI Pass - Gemini Enterprise &amp; Lyria Clip 3</strong>
+              <span>ใช้ AI Pass - Gemini Enterprise (ฟรี) สร้างโมเดล 3 มิติของฉากและตัวละครจากภาพ Concept และสร้างงานเสียงบน AI Pass ด้วย Lyria Clip 3</span>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">STEP 04 · INTEGRATION &amp; DEBUGGING</div>
+              <strong>ChatGPT &amp; Claude (Human-Directed)</strong>
+              <span>นำทุกชิ้นส่วนมาประกอบบน ChatGPT และใช้ Claude สลับกับ ChatGPT ในการแก้บั๊กและอัปเดตเกมมาอย่างต่อเนื่องจนถึงปัจจุบัน</span>
+            </div>
+          </div>
+        </div>
+
         <div class="table-wrap reveal">
           <table class="editorial-table">
             <thead>
@@ -2322,7 +2415,7 @@
                 <td>
                   <span class="tool-pill">Ai Pass - Lyria Clip 3</span>
                 </td>
-                <td>สร้างเพลงประกอบ 5 แทร็ก (<code>chapter0.mp3</code>–<code>chapter4.mp3</code>) พร้อมระบบ Fade และตัวควบคุมระดับเสียง รวมถึงชุดเสียงเอฟเฟกต์ผจญภัย (Adventure SFX pack)</td>
+                <td>สร้างเพลงประกอบ 5 แทร็ก (<code>chapter0.mp3</code> - <code>chapter4.mp3</code>) พร้อมระบบ Fade และตัวควบคุมระดับเสียง รวมถึงชุดเสียงเอฟเฟกต์ผจญภัย (Adventure SFX pack)</td>
                 <td>ช่วยสร้างอารมณ์ของแต่ละบทให้ชัดเจน จากอบอุ่นสงบที่ชายหาด ไปสู่ความตึงเครียดในป่าและซากปรักหักพัง</td>
               </tr>
               <tr>
@@ -2355,7 +2448,7 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow">08 / STATUS, ROADMAP &amp; CREATORS</div>
-          <h2 class="section-title">In Development — Playable Build</h2>
+          <h2 class="section-title">In Development : Playable Build</h2>
           <p class="section-lead">
             สถานะปัจจุบันของเกมที่เปิดให้ทดลองเล่นจริงบน GitHub Pages แล้ว พร้อมแผนการพัฒนาต่อยอด
           </p>
@@ -2424,14 +2517,14 @@
         </button>
       </div>
       <div class="footer-bottom">
-        <span>Forgotten Island — เกาะแห่งความทรงจำ</span>
+        <span>Forgotten Island : เกาะแห่งความทรงจำ</span>
         <span>Created by Kittiya Asaisart &amp; Thanathon Prayoonpranich</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Relative base path — when placed in the Forgotten-Island/ repo root, all game assets load directly
+    // Relative base path: when placed in the Forgotten-Island/ repo root, all game assets load directly
     const ASSET_BASE = './';
 
     // ใส่ลิงก์ YouTube ของคลิปตัวอย่างเกมตรงนี้ได้เลย (เช่น 'about:invalid#zPythonSafez')
@@ -2515,7 +2608,7 @@
         portrait: 'npc%20dialog%20ui/2.1.png',
         kicker: 'CHAPTER 01 · THE SHORE · 3 EVENTS',
         title: 'ชายหาดแห่งความทรงจำ',
-        desc: 'จุดเริ่มต้นของการเดินทางบนชายหาดที่อบอุ่นและสงบ เสียงขอความช่วยเหลือจากอีกฝั่ง จดหมายที่ถูกคลื่นพัดมา และคนแปลกหน้า — บรรยากาศที่สวยงามก่อนความผิดปกติจะค่อย ๆ เผยตัว',
+        desc: 'จุดเริ่มต้นของการเดินทางบนชายหาดที่อบอุ่นและสงบ เสียงขอความช่วยเหลือจากอีกฝั่ง จดหมายที่ถูกคลื่นพัดมา และคนแปลกหน้า บรรยากาศที่สวยงามก่อนความผิดปกติจะค่อย ๆ เผยตัว',
         tags: ['เสียงขอความช่วยเหลือ', 'จดหมายที่เปียกน้ำ', 'คนแปลกหน้า', 'BGM: chapter1.mp3'],
         memChapter: 'MEMORY 2 / 12 · CHAPTER 1',
         memTitle: 'จดหมายที่เปียกน้ำ',
@@ -2706,7 +2799,7 @@
       {
         title: 'THE TRUTH SEEKER',
         thai: 'ผู้ค้นหาความจริง · The Curious Soul',
-        desc: 'คุณไม่หยุดตั้งคำถาม แม้ความจริงบางอย่างอาจไม่ใช่สิ่งที่อยากพบ — “You would rather face an uncomfortable truth than live with a comfortable lie.”',
+        desc: 'คุณไม่หยุดตั้งคำถาม แม้ความจริงบางอย่างอาจไม่ใช่สิ่งที่อยากพบ “You would rather face an uncomfortable truth than live with a comfortable lie.”',
         traits: 'Signature Traits: Curiosity · Rationality · Honesty',
         art: 'ending/2.1truth.jpeg',
         cardFile: 'result-2-truth.png'
